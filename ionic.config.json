@@ -1,7 +1,7 @@
 {
-  "name": "Photo Gallery NG Capacitor",
+  "name": "myApp",
   "integrations": {
     "capacitor": {}
   },
-  "type": "angular"
+  "type": "angular-standalone"
 }
