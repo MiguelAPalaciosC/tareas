@@ -10,4 +10,19 @@
       <ion-title size="large">Main</ion-title>
     </ion-toolbar>
   </ion-header>
+
+  <ion-list>
+    @for (task of tasks; track $index) {
+    <ion-item>
+      <ion-label>
+        Nombre: {{task.nombre}}
+        
+        <p>Descripcion: {{task.descripcion}}</p>
+        <p>Categoria: {{task.categoria}}</p>
+      </ion-label>
+    </ion-item>
+    }
+  </ion-list>
+
+  <ion-button [routerLink]="['/task-list']">TaskList</ion-button>
 </ion-content>
