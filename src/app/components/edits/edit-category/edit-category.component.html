@@ -1,0 +1,68 @@
+<ion-content class="category-content flex-container">
+  <!-- Fixed Background -->
+  <div class="fixed-background"></div>
+
+  <!-- Header -->
+  <ion-header class="realm-header">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button color="light" (click)="cancelCategory()">
+          <ion-icon name="arrow_back-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      <ion-title class="realm-title">{{ isEditing ? 'EDITAR CATEGORÍA' : 'CREAR CATEGORÍA' }}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Form Container -->
+  <div class="card-wrapper">
+    <ion-card class="realm-card neon-border realm-blue">
+      <ion-card-content class="p-5">
+
+        <!-- Category Name -->
+        <div class="form-field mb-6">
+          <ion-label class="field-label text-[10px] font-black text-quest-blue uppercase tracking-widest mb-3 block">
+            <ion-icon name="edit_note" class="mr-2 text-sm"></ion-icon>
+            Nombre de la Categoría
+          </ion-label>
+          <div class="input-container neon-focus">
+            <ion-icon name="folder" class="input-icon"></ion-icon>
+            <ion-input type="text" placeholder="Ej: Desarrollo Frontend" [(ngModel)]="categoryData.name">
+            </ion-input>
+          </div>
+        </div>
+
+        <!-- Icon Selection -->
+        <div class="form-field mb-6">
+          <ion-label class="field-label text-[10px] font-black text-quest-green uppercase tracking-widest mb-3 block">
+            <ion-icon name="image" class="mr-2 text-sm"></ion-icon>
+            Icono de la Categoría
+          </ion-label>
+
+          <div class="icon-selector grid grid-cols-5 gap-3">
+            <button *ngFor="let cat of categories" type="button" class="icon-btn"
+              [class.selected]="categoryData.icon === cat.icon" (click)="selectIcon(cat.icon)">
+              <ion-icon [name]="cat.icon" class="text-2xl"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+          <!-- Cancel Button -->
+          <button class="cancel-btn" (click)="cancelCategory()">
+            <ion-icon name="close-circle" class="cancel-icon"></ion-icon>
+            CANCELAR
+          </button>
+
+          <!-- Save/Update Button -->
+          <button class="forge-btn realm-green flex-1" (click)="saveCategory()" [disabled]="!isFormValid()">
+            <ion-icon name="construct-outline" class="forge-icon"></ion-icon>
+            {{ isEditing ? 'ACTUALIZAR' : 'CREAR' }}
+          </button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

@@ -25,6 +25,36 @@
     --realm-color-medium: rgba(249, 115, 22, 0.5);
 }
 
+.realm-circle {
+    --realm-color: #f9bc16;
+    --realm-color-light: rgba(249, 188, 22, 0.2);
+    --realm-color-medium: rgba(249, 188, 22, 0.5);
+}
+
+.realm-innovation {
+    --realm-color: #b916f9;
+    --realm-color-light: rgba(185, 22, 249, 0.2);
+    --realm-color-medium: rgba(185, 22, 249, 0.5);
+}
+
+.realm-heal {
+    --realm-color: #f91616;
+    --realm-color-light: rgba(249, 22, 22, 0.2);
+    --realm-color-medium: rgba(249, 22, 22, 0.5);
+}
+
+.realm-study {
+    --realm-color: #16c4f9;
+    --realm-color-light: rgba(22, 196, 249, 0.2);
+    --realm-color-medium: rgba(22, 196, 249, 0.5);
+}
+
+.realm-funny {
+    --realm-color: #f9ea16;
+    --realm-color-light: rgba(249, 234, 22, 0.2);
+    --realm-color-medium: rgba(249, 234, 22, 0.5);
+}
+
 /* Card principal */
 ion-card.realm-card {
     --background: rgba(15, 23, 42, 0.8);
@@ -168,6 +198,31 @@ ion-card-title.realm-title.realm-purple {
 
 ion-card-title.realm-title.realm-orange {
     color: #f97316;
+    text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-title.realm-title.realm-circle {
+    color: #f9bc16;
+    text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-title.realm-title.realm-innovation {
+    color: #b916f9;
+    text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-title.realm-title.realm-heal {
+    color: #f91616;
+    text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-title.realm-title.realm-study {
+    color: #16c4f9;
+    text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-title.realm-title.realm-funny {
+    color: #f9ea16;
     text-shadow: 0 0 10px var(--realm-color);
 }
 

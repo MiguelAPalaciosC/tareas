@@ -1,3 +1,122 @@
-<p>
-  new-quest works!
-</p>
+<ion-content class="quest-content flex-container">
+  <!-- Fixed Background -->
+  <div class="fixed-background"></div>
+
+  <!-- Header -->
+  <ion-header class="realm-header">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button color="light" (click)="cancelQuest()">
+          <ion-icon name="arrow_back-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      <ion-title class="realm-title">{{ isEditing ? 'EDITAR MISIÓN' : 'FORJAR MISIÓN' }}</ion-title>
+      <ion-buttons slot="end">
+        <ion-icon name="auto_fix_high" class="header-icon"></ion-icon>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Quest Preview Card Container -->
+  
+
+  <!-- Form Section Container -->
+  <div class="card-wrapper">
+    <ion-card class="realm-card neon-border realm-blue">
+      <ion-card-content class="p-5">
+        <!-- Quest Name -->
+        <div class="form-field mb-6">
+          <ion-label class="field-label text-[10px] font-black text-quest-blue uppercase tracking-widest mb-3 block">
+            <ion-icon name="edit_note" class="mr-2 text-sm"></ion-icon>
+            Nombre de la Misión
+          </ion-label>
+          <div class="input-container neon-focus">
+            <ion-icon name="terminal" class="input-icon"></ion-icon>
+            <ion-input type="text" placeholder="Ej: Vencer al Dragón del Email" class="realm-input"
+              [(ngModel)]="questData.title">
+            </ion-input>
+          </div>
+        </div>
+        <div class="form-field mb-6">
+          <ion-label class="field-label text-[10px] font-black text-quest-blue uppercase tracking-widest mb-3 block">
+            <ion-icon name="edit_note" class="mr-2 text-sm"></ion-icon>
+            Descripción de la Misión
+          </ion-label>
+          <div class="input-container neon-focus">
+            <ion-icon name="terminal" class="input-icon"></ion-icon>
+            <ion-textarea [rows]="3" placeholder="Ej: En esta mision se va a realizar una caceria" class="realm-input"
+              [(ngModel)]="questData.description">
+            </ion-textarea>
+          </div>
+        </div>
+
+        <!-- Category Selection -->
+        <div class="form-field mb-6">
+          <ion-label class="field-label text-[10px] font-black text-quest-blue uppercase tracking-widest mb-3 block">
+            <ion-icon name="grid_view" class="mr-2 text-sm"></ion-icon>
+            Categoría
+          </ion-label>
+          <app-card-category-horizontally 
+            [multiple]="false" 
+            [selectedCategoryName]="getCategoryDisplayName()"
+            (categorySelected)="onCategorySelected($event)">
+          </app-card-category-horizontally>
+        </div>
+
+        <!-- Grid for Difficulty and Category -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <!-- Difficulty -->
+          <div class="form-field">
+            <ion-label
+              class="field-label text-[10px] font-black text-quest-orange uppercase tracking-widest mb-3 block">
+              <ion-icon name="local_fire_department" class="mr-2 text-sm"></ion-icon>
+              Nivel de Exigencia
+            </ion-label>
+            <div class="difficulty-selector realm-orange">
+              <ion-icon name="flame" class="difficulty-flame" [class.active]="questData.difficulty >= 1"
+                (click)="setDifficulty(1)">
+              </ion-icon>
+              <ion-icon name="flame" class="difficulty-flame" [class.active]="questData.difficulty >= 2"
+                (click)="setDifficulty(2)">
+              </ion-icon>
+              <ion-icon name="flame" class="difficulty-flame" [class.active]="questData.difficulty >= 3"
+                (click)="setDifficulty(3)">
+              </ion-icon>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div class="form-field">
+            <ion-label
+              class="field-label text-[10px] font-black text-quest-purple uppercase tracking-widest mb-3 block">
+              <ion-icon name="grid_view" class="mr-2 text-sm"></ion-icon>
+              Fecha de la misión
+            </ion-label>
+            <div class="input-container neon-focus">
+              <ion-icon name="calendar" class="input-icon"></ion-icon>
+              <ion-input type="date" placeholder="Ej: 23-01-2025" class="realm-input"
+                [(ngModel)]="questData.createdAt">
+              </ion-input>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+          <!-- Cancel Button -->
+          <button class="cancel-btn" (click)="cancelQuest()">
+            <ion-icon name="close-circle" class="cancel-icon"></ion-icon>
+            CANCELAR
+          </button>
+          
+          <!-- Forge/Update Button -->
+          <button class="forge-btn realm-green flex-1" (click)="createQuest()" [disabled]="!isFormValid()">
+            <ion-icon name="construct-outline" class="forge-icon"></ion-icon>
+            {{ isEditing ? 'ACTUALIZAR' : 'FORJAR' }}
+          </button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

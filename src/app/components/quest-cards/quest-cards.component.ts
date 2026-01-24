@@ -1,10 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, QueryList, ViewChildren, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
+import { GestureController, Gesture } from '@ionic/angular';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { ComponentState } from 'src/app/common/models/componentstate.model';
 import { Quest } from 'src/app/common/models/quest.model';
 import { CardCategoryHorizontallyComponent } from '../shared/card-category-horizontally/card-category-horizontally.component';
+import { QuestService } from 'src/app/services/quest.service';
+import { QuestSharedService } from 'src/app/common/services/questshared.service';
 
 @Component({
   selector: 'app-quest-cards',
@@ -23,100 +26,36 @@ export class QuestCardsComponent implements OnInit {
   });
 
   state$: Observable<ComponentState> = this.stateSubject.asObservable();
+  @ViewChildren('cardWrapper', { read: ElementRef }) cardWrappers!: QueryList<ElementRef>;
+  @ViewChildren('swipeFeedback', { read: ElementRef }) swipeFeedbacks!: QueryList<ElementRef>;
 
-  quests: Quest[] = [
-    {
-      id: 1,
-      title: 'Vencer al Dragón del Email',
-      category: 'Reino del Código',
-      description: 'Desarrollo • Inbox Zero',
-      icon: 'terminal-outline',
-      colorClass: 'color-primary',
-      glowClass: 'glow-primary',
-      difficulty: 2,
-      reward: '+500 XP',
-      badges: ['🛡️', '⚡']
-    },
-    {
-      id: 2,
-      title: 'Escudo de Reuniones',
-      category: 'Ciudadela Admin',
-      description: 'Gestión • Defensa Estratégica',
-      icon: 'shield-outline',
-      colorClass: 'color-blue',
-      glowClass: 'glow-blue',
-      difficulty: 1,
-      reward: '+300 XP',
-      badges: ['🛡️'],
-      completed: true
-    },
-    {
-      id: 3,
-      title: 'Poción de Enfoque',
-      category: 'Bosque Creativo',
-      description: 'Diseño • Trabajo Profundo',
-      icon: 'brush-outline',
-      colorClass: 'color-purple',
-      glowClass: 'glow-purple',
-      difficulty: 3,
-      reward: '+300 XP',
-      badges: ['🛡️'],
-      completed: true
-    },
-    {
-      id: 4,
-      title: 'Forja de Componentes',
-      category: 'Reino del Código',
-      description: 'Desarrollo • Angular Master',
-      icon: 'logo-angular',
-      colorClass: 'color-primary',
-      glowClass: 'glow-primary',
-      difficulty: 3,
-      reward: '+750 XP',
-      badges: ['💎'],
-      progress: 25,
-      timeLeft: '2h'
-    },
-    {
-      id: 5,
-      title: 'Batalla CSS',
-      category: 'Reino del Código',
-      description: 'Frontend • Grid Flexbox',
-      icon: 'color-palette-outline',
-      colorClass: 'color-primary',
-      glowClass: 'glow-primary',
-      difficulty: 2,
-      reward: '+400 XP',
-      badges: ['🎨']
-    },
-    {
-      id: 6,
-      title: 'Laboratorio de APIs',
-      category: 'Reino del Código',
-      description: 'Backend • REST Integration',
-      icon: 'layers-outline',
-      colorClass: 'color-purple',
-      glowClass: 'glow-purple',
-      difficulty: 3,
-      reward: '+600 XP',
-      badges: ['🔌'],
-      progress: 60,
-      timeLeft: '1h 15m'
-    }
-  ];
+  constructor(
+    private gestureCtrl: GestureController,
+    private questService: QuestService,
+    private cdr: ChangeDetectorRef,
+    private questSharedService: QuestSharedService
+  ) { }
 
   ngOnInit() {
     console.log('QuestCardsComponent initialized');
-    this.loadQuests();
+    this.questSharedService.refresh$.subscribe(() => this.loadQuests());
   }
 
-  private loadQuests(): void {
+  public loadQuests(): void {
     console.log('Loading quests...');
 
-    // Procesar todas las quests con difficultyArray
-    const processedQuests = this.quests.map(quest => ({
+    // Procesar todas las quests con difficultyArray y otras propiedades necesarias
+    const quests = this.questService.getAllQuests();
+    const processedQuests = quests.map(quest => ({
       ...quest,
-      difficultyArray: this.getDifficultyArray(quest.difficulty)
+      difficultyArray: this.getDifficultyArray(quest.difficulty),
+      completed: quest.status === 'completed',
+      glowClass: quest.colorClass || 'realm-green',
+      // Asegurar que tenga las propiedades necesarias para el template
+      colorClass: quest.colorClass || 'realm-green',
+      icon: quest.icon || 'terminal',
+      difficulty: quest.difficulty || 2,
+      xpReward: quest.xpReward || 250
     }));
 
     console.log('Processed quests:', processedQuests);
@@ -128,6 +67,12 @@ export class QuestCardsComponent implements OnInit {
       isLoading: false,
       processedQuests: processedQuests
     });
+
+    // Forzar detección de cambios después de cargar los datos
+    setTimeout(() => {
+      this.setupGestures();
+      this.cdr.detectChanges(); // Forzar detección de cambios
+    }, 200);
   }
 
   getDifficultyArray(difficulty: number): boolean[] {
@@ -150,33 +95,147 @@ export class QuestCardsComponent implements OnInit {
     console.log('Tab changed to:', tab);
   }
 
-  addQuest(): void {
-    console.log('Add new quest clicked');
+  // Método para actualizar quests después de cambios externos
+  refreshQuests(): void {
+    this.loadQuests();
+  }
 
-    const newQuest: Quest = {
-      id: Date.now(),
-      title: 'Nueva Misión ' + new Date().toLocaleTimeString(),
-      category: 'Reino del Código',
-      description: 'Descripción dinámica',
-      icon: 'flash-outline',
-      colorClass: 'color-primary',
-      glowClass: 'glow-primary',
-      difficulty: Math.floor(Math.random() * 3) + 1,
-      reward: '+' + (Math.floor(Math.random() * 500) + 100) + ' XP',
-      badges: ['⭐'],
-      difficultyArray: [false, false, false]
-    };
+  ngAfterViewInit() {
+    this.cardWrappers.forEach((cardRef, index) => {
+      const quest = this.stateSubject.value.processedQuests[index];
+      const feedbackEl = cardRef.nativeElement.querySelector('.swipe-feedback') as HTMLElement;
 
-    newQuest.difficultyArray = this.getDifficultyArray(newQuest.difficulty);
+      const gesture: Gesture = this.gestureCtrl.create({
+        el: cardRef.nativeElement,
+        gestureName: 'swipe',
+        onMove: ev => {
+          // mover tarjeta
+          cardRef.nativeElement.style.transform = `translateX(${ev.deltaX}px) rotate(${ev.deltaX / 20}deg)`;
 
-    const currentQuests = [...this.stateSubject.value.processedQuests];
-    currentQuests.push(newQuest);
+          if (feedbackEl) {
+            // izquierda = eliminar
+            if (ev.deltaX < 0) {
+              feedbackEl.style.backgroundColor = 'red';
+              feedbackEl.style.justifyContent = 'flex-end';
+              feedbackEl.querySelector('ion-icon')!.setAttribute('name', 'trash');
+              feedbackEl.style.opacity = '0.8';
+            }
+            // derecha = completar
+            else if (ev.deltaX > 0) {
+              feedbackEl.style.backgroundColor = 'green';
+              feedbackEl.style.justifyContent = 'flex-start';
+              feedbackEl.querySelector('ion-icon')!.setAttribute('name', 'checkmark');
+              feedbackEl.style.opacity = '0.8';
+            } else {
+              feedbackEl.style.opacity = '0';
+            }
+          }
+        },
+        onEnd: ev => {
+          feedbackEl.style.opacity = '0'; // desaparecer feedback al soltar
+          this.handleSwipe(ev, quest, cardRef.nativeElement);
+        }
+      });
 
-    this.stateSubject.next({
-      ...this.stateSubject.value,
-      processedQuests: currentQuests
+      gesture.enable(true);
     });
+  }
 
-    console.log('Added new quest:', newQuest);
+  private setupGestures(): void {
+    if (!this.cardWrappers || this.cardWrappers.length === 0) {
+      console.warn('No card wrappers found');
+      return;
+    }
+
+    const quests = this.stateSubject.value.processedQuests;
+    if (!quests || quests.length === 0) {
+      console.warn('No quests found');
+      return;
+    }
+
+    this.cardWrappers.forEach((cardRef, index) => {
+      const quest = quests[index];
+      if (!quest || !cardRef?.nativeElement) {
+        console.warn(`Quest or card element not found at index ${index}`);
+        return;
+      }
+
+      const feedbackEl = cardRef.nativeElement.querySelector('.swipe-feedback') as HTMLElement;
+      try {
+        const gesture: Gesture = this.gestureCtrl.create({
+          el: cardRef.nativeElement,
+          gestureName: 'swipe',
+
+          onMove: ev => {
+            
+          // mover tarjeta
+          cardRef.nativeElement.style.transform = `translateX(${ev.deltaX}px) rotate(${ev.deltaX / 20}deg)`;
+
+          if (feedbackEl) {
+            // izquierda = eliminar
+            if (ev.deltaX < 0) {
+              feedbackEl.style.backgroundColor = 'red';
+              feedbackEl.style.justifyContent = 'flex-end';
+              feedbackEl.querySelector('ion-icon')!.setAttribute('name', 'trash');
+              feedbackEl.style.opacity = '0.8';
+            }
+            // derecha = completar
+            else if (ev.deltaX > 0) {
+              feedbackEl.style.backgroundColor = 'green';
+              feedbackEl.style.justifyContent = 'flex-start';
+              feedbackEl.querySelector('ion-icon')!.setAttribute('name', 'checkmark');
+              feedbackEl.style.opacity = '0.8';
+            } else {
+              feedbackEl.style.opacity = '0';
+            }
+          }
+        },
+          onEnd: ev => this.handleSwipe(ev, quest, cardRef.nativeElement)
+        });
+        gesture.enable(true);
+      } catch (error) {
+        console.error(`Error creating gesture for card ${index}:`, error);
+      }
+    });
+  }
+
+  handleSwipe(ev: any, quest: Quest, cardEl: HTMLElement) {
+    if (!quest || !cardEl) {
+      console.warn('Quest or card element is missing in handleSwipe');
+      return;
+    }
+
+    const threshold = 150; // px para considerar swipe
+    if (ev.deltaX > threshold) {
+      // Swipe a la derecha: completar quest
+      console.log('Completing quest:', quest.title);
+      const completed = this.questService.completeQuest(quest.id);
+      if (completed) {
+        cardEl.style.transform = 'translateX(100%)';
+        cardEl.style.transition = 'transform 0.3s ease-out';
+
+        // Recargar quests después de un corto delay
+        setTimeout(() => {
+          this.loadQuests();
+        }, 300);
+      }
+    } else if (ev.deltaX < -threshold) {
+      // Swipe a la izquierda: eliminar quest
+      console.log('Deleting quest:', quest.title);
+      const deleted = this.questService.deleteQuest(quest.id);
+      if (deleted) {
+        cardEl.style.transform = 'translateX(-100%)';
+        cardEl.style.transition = 'transform 0.3s ease-out';
+
+        // Recargar quests después de un corto delay
+        setTimeout(() => {
+          this.loadQuests();
+        }, 300);
+      }
+    } else {
+      // Swipe pequeño: volver al centro
+      cardEl.style.transform = 'translateX(0px) rotate(0deg)';
+      cardEl.style.transition = 'transform 0.2s ease-out';
+    }
   }
 }

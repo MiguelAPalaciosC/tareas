@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { 
@@ -94,7 +94,11 @@ export class FooterComponent implements OnInit, OnDestroy {
     console.log('Add new quest clicked');
     
     // Navegar a la página de agregar quest o abrir modal
-    this.router.navigate(['/quests/add']);
+    if (this.activeTab != 'categories') {
+      this.router.navigate(['/quests/add']);
+    } else {
+      this.router.navigate(['/category/add']);
+    }
     
     // También se podría emitir un evento si el componente padre necesita manejarlo
     // this.addQuestEvent.emit();

@@ -11,15 +11,6 @@
         <span class="nav-label">Categorías</span>
       </button>
 
-      <!-- Diarios -->
-      <button 
-        class="nav-button" 
-        [class.active]="isTabActive('daily')"
-        (click)="setActiveTab('daily')">
-        <ion-icon name="sunny" class="nav-icon"></ion-icon>
-        <span class="nav-label">Diarios</span>
-      </button>
-
       <!-- Botón Agregar (centrado) -->
       <div class="add-button-container">
         <button class="add-button" (click)="addQuest()">
@@ -27,22 +18,14 @@
         </button>
       </div>
 
-      <!-- Mensuales -->
+      
+      <!-- Diarios -->
       <button 
         class="nav-button" 
-        [class.active]="isTabActive('monthly')"
-        (click)="setActiveTab('monthly')">
-        <ion-icon name="calendar" class="nav-icon"></ion-icon>
-        <span class="nav-label">Mensuales</span>
-      </button>
-
-      <!-- Perfil -->
-      <button 
-        class="nav-button" 
-        [class.active]="isTabActive('profile')"
-        (click)="setActiveTab('profile')">
-        <ion-icon name="person" class="nav-icon"></ion-icon>
-        <span class="nav-label">Perfil</span>
+        [class.active]="isTabActive('daily')"
+        (click)="setActiveTab('daily')">
+        <ion-icon name="sunny" class="nav-icon"></ion-icon>
+        <span class="nav-label">Tareas</span>
       </button>
     </div>
   </ion-toolbar>
