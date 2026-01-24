@@ -15,6 +15,7 @@ import { IonicModule } from "@ionic/angular";
 import { Category } from 'src/app/common/models/category.model';
 import { QuestCardsComponent } from '../../quest-cards/quest-cards.component';
 import { QuestSharedService } from 'src/app/common/services/questshared.service';
+import { CategoryService } from 'src/app/common/services/category.service';
 
 @Component({
   selector: 'app-new-quest',
@@ -33,7 +34,7 @@ export class NewQuestComponent implements OnInit {
 
   // Datos del formulario
   questData: Quest = {
-    id: Date.now(),
+    id: crypto.randomUUID(),
     title: '',
     description: '',
     category: 'frontend',
@@ -54,41 +55,12 @@ export class NewQuestComponent implements OnInit {
   // Estado auxiliar
   newTag: string = '';
   isEditing: boolean = false;
-  editingQuestId: number | null = null;
+  editingQuestId: string | null = null;
 
   // Mapeos para UI
   difficultyMap = { 1: 'Fácil', 2: 'Medio', 3: 'Difícil' };
 
-  categories: Category[] = [
-    { id: 1, key: 'design', name: 'Diseño', colorClass: 'realm-design', icon: 'brush' },
-    { id: 2, key: 'dev', name: 'Desarrollo', colorClass: 'realm-dev', icon: 'terminal' },
-    { id: 3, key: 'marketing', name: 'Marketing', colorClass: 'realm-marketing', icon: 'analytics' },
-    { id: 4, key: 'primary', name: 'Principal', colorClass: 'realm-primary', icon: 'star' },
-    { id: 5, key: 'innovation', name: 'Innovación', colorClass: 'realm-innovation', icon: 'rocket' },
-    { id: 6, key: 'strategy', name: 'Estrategia', colorClass: 'realm-strategy', icon: 'analytics' },
-    { id: 7, key: 'heal', name: 'Salud', colorClass: 'realm-heal', icon: 'heart' },
-    { id: 8, key: 'study', name: 'Estudio', colorClass: 'realm-study', icon: 'school' },
-    { id: 9, key: 'funny', name: 'Diversión', colorClass: 'realm-funny', icon: 'happy' }
-  ];
-
-  // Mapeo de categorías del componente horizontal a nuestras categorías internas
-  // Crear mapa de id a category key
-  horizontalCategoryMap: { [id: number]: string } = this.categories.reduce(
-    (acc, cat) => {
-      acc[cat.id] = cat.key; // o cat.name si quieres
-      return acc;
-    },
-    {} as { [id: number]: string }
-  );
-
-  horizontalCategoryMapName: { [id: number]: string } = this.categories.reduce(
-    (acc, cat) => {
-      acc[cat.id] = cat.name; // o cat.name si quieres
-      return acc;
-    },
-    {} as { [id: number]: string }
-  );
-
+  categories: Category[] = [];
 
   // Mapeo inverso para mostrar texto
   categoryTextMap = {
@@ -124,13 +96,35 @@ export class NewQuestComponent implements OnInit {
     private toastController: ToastController,
     private loadingController: LoadingController,
     private questService: QuestService,
-    private questSharedService: QuestSharedService
+    private questSharedService: QuestSharedService,
+    private categoryService: CategoryService
   ) { }
 
   ngOnInit() {
     this.initializeForm();
     this.checkIfEditing();
+
+    this.categories = this.categoryService.getAll();
   }
+
+
+  // Mapeo de categorías del componente horizontal a nuestras categorías internas
+  // Crear mapa de id a category key
+  horizontalCategoryMap: { [id: string]: string } = this.categories.reduce(
+    (acc, cat) => {
+      acc[cat.id] = cat.key; // o cat.name si quieres
+      return acc;
+    },
+    {} as { [id: string]: string }
+  );
+
+  horizontalCategoryMapName: { [id: string]: string } = this.categories.reduce(
+    (acc, cat) => {
+      acc[cat.id] = cat.name; // o cat.name si quieres
+      return acc;
+    },
+    {} as { [id: string]: string }
+  );
 
   // Inicializar formulario con valores por defecto
   private initializeForm() {
@@ -153,7 +147,7 @@ export class NewQuestComponent implements OnInit {
     // Verificar si hay un ID en los parámetros de ruta
     const questId = this.activatedRoute.snapshot.paramMap.get('id');
     if (questId) {
-      this.loadQuestForEditing(parseInt(questId));
+      this.loadQuestForEditing(questId);
     }
   }
 
@@ -163,6 +157,9 @@ export class NewQuestComponent implements OnInit {
     if (this.questData.category && !this.questData.kingdom) {
       this.updateKingdomFromCategory(this.questData.category);
     }
+
+    console.log('Category select: ', this.questData.category);
+
 
     // Si tiene reino pero no categoría, establecer la categoría por defecto
     if (this.questData.kingdom && !this.questData.category) {
@@ -178,6 +175,8 @@ export class NewQuestComponent implements OnInit {
   // Actualizar propiedades basadas en la categoría (para el componente horizontal)
   private updatePropertiesFromCategory(category: string) {
     const categoryDisplayName = this.getCategoryDisplayName();
+
+    console.log(categoryDisplayName);
 
     // Encontrar la categoría en las categorías horizontales
     const horizontalCategories = [
@@ -197,7 +196,7 @@ export class NewQuestComponent implements OnInit {
   }
 
   // Cargar quest específica para editar
-  private loadQuestForEditing(questId: number) {
+  private loadQuestForEditing(questId: string) {
     const quest = this.questService.getQuestById(questId);
     if (quest) {
       this.isEditing = true;
@@ -226,6 +225,9 @@ export class NewQuestComponent implements OnInit {
       await this.showToast('Por favor completa todos los campos requeridos', 'warning');
       return;
     }
+
+    console.log("Category select: ", this.categoryTextMap);
+
 
     const loading = await this.loadingController.create({
       message: this.isEditing ? 'Actualizando misión...' : 'Forjando misión...',
@@ -330,7 +332,7 @@ export class NewQuestComponent implements OnInit {
   // Resetear formulario
   resetForm() {
     this.questData = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       title: '',
       description: '',
       category: 'frontend',
@@ -370,7 +372,7 @@ export class NewQuestComponent implements OnInit {
     };
 
     // Actualizar la categoría según el reino
-    this.questData.category = kingdomCategoryMap[kingdom] || 'other';
+    // this.questData.category = kingdomCategoryMap[kingdom] || 'other';
 
     // Actualizar otros propiedades según el reino
     this.updateRealmProperties(kingdom);
@@ -392,20 +394,25 @@ export class NewQuestComponent implements OnInit {
   }
 
   // Manejar selección de categoría desde componente horizontal
-  onCategorySelected(category: Category) {
-    console.log('Categoría seleccionada:', category);
+  onCategorySelected(categories: Category[]) {
+    const category = categories[0]; // tomamos la única seleccionada
+    if (!category) {
+      // Si se deselecciona todo
+      this.questData.category = "";
+      this.questData.colorClass = 'realm-green';
+      this.questData.glowClass = 'glow-green';
+      this.questData.icon = 'terminal';
+      return;
+    }
 
-    // Usar ID para obtener la key
-    this.questData.category = this.horizontalCategoryMapName[category.id] || 'other';
-    this.questData.colorClass = 'color-primary',
-      this.questData.glowClass = 'glow-primary',
-      this.questData.icon = category.icon;
-
-    this.updateKingdomFromCategory(this.horizontalCategoryMap[category.id]);
+    // Guardamos los datos de la categoría
+    this.questData.category = category.name; // o category.key según tu preferencia
+    this.questData.colorClass = category.colorClass || 'realm-green';
+    this.questData.glowClass = category.colorClass || 'glow-green';
+    this.questData.icon = category.icon || 'terminal';
 
     console.log('QuestData actualizado:', this.questData);
   }
-
 
   // Establecer dificultad
   setDifficulty(level: number) {
@@ -439,7 +446,7 @@ export class NewQuestComponent implements OnInit {
       'softskills': 'Innovación'
     };
 
-    return categoryTextMap[this.questData.category] || 'Desarrollo';
+    return this.questData.category;
   }
 
   // Abrir modal de categorías

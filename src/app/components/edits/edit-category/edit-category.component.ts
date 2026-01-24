@@ -5,7 +5,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CategoryService } from 'src/app/common/services/category.service';
 import { IonicModule } from "@ionic/angular";
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CategoryFormService } from 'src/app/common/services/categoryform.service';
 
 
 @Component({
@@ -17,39 +18,62 @@ import { Router } from '@angular/router';
 export class EditCategoryComponent implements OnInit {
   @Input() categoryToEdit?: Category;
 
-  categoryData: Category = {
-    id: Date.now(),
-    name: '',
-    key: 'design',
-    icon: 'folder',
-    colorClass: 'realm-blue'
-  };
+  categoryData!: Category;
 
   isEditing = false;
 
-  constructor(private router: Router, private categoryService: CategoryService, private toastController: ToastController) { }
+  constructor(
+    private categoryFormService: CategoryFormService,
+    private router: Router,
+    private categoryService: CategoryService,
+    private toastController: ToastController,
+    private route: ActivatedRoute) { }
 
   categories: Category[] = [
-    { id: 1, key: 'design', name: 'Diseño', colorClass: 'realm-design', icon: 'brush' },
-    { id: 2, key: 'dev', name: 'Desarrollo', colorClass: 'realm-dev', icon: 'terminal' },
-    { id: 3, key: 'marketing', name: 'Marketing', colorClass: 'realm-marketing', icon: 'analytics' },
-    { id: 4, key: 'primary', name: 'Principal', colorClass: 'realm-circle', icon: 'star' },
-    { id: 5, key: 'innovation', name: 'Innovación', colorClass: 'realm-innovation', icon: 'rocket' },
-    { id: 6, key: 'heal', name: 'Salud', colorClass: 'realm-heal', icon: 'heart' },
-    { id: 7, key: 'study', name: 'Estudio', colorClass: 'realm-study', icon: 'school' },
-    { id: 8, key: 'funny', name: 'Diversión', colorClass: 'realm-funny', icon: 'happy' }
+    { id: '1', key: 'design', name: 'Diseño', colorClass: 'realm-design', icon: 'brush' },
+    { id: '2', key: 'dev', name: 'Desarrollo', colorClass: 'realm-dev', icon: 'terminal' },
+    { id: '3', key: 'marketing', name: 'Marketing', colorClass: 'realm-marketing', icon: 'analytics' },
+    { id: '4', key: 'primary', name: 'Principal', colorClass: 'realm-circle', icon: 'star' },
+    { id: '5', key: 'innovation', name: 'Innovación', colorClass: 'realm-innovation', icon: 'rocket' },
+    { id: '6', key: 'heal', name: 'Salud', colorClass: 'realm-heal', icon: 'heart' },
+    { id: '7', key: 'study', name: 'Estudio', colorClass: 'realm-study', icon: 'school' },
+    { id: '8', key: 'funny', name: 'Diversión', colorClass: 'realm-funny', icon: 'happy' }
   ];
 
   ngOnInit() {
-    if (this.categoryToEdit) {
+    // Llamar la función para cargar datos al inicializar
+    this.loadCategory();
+
+    // Suscribirse a los cambios de la ruta
+    this.route.params.subscribe(() => {
+      this.loadCategory();
+    });
+  }
+
+  private loadCategory() {
+    const edit = this.categoryFormService.categoryToEdit;
+    if (edit) {
+      this.categoryData = { ...edit };
       this.isEditing = true;
-      this.categoryData = { ...this.categoryToEdit };
+      this.categoryFormService.categoryToEdit = undefined;
+    } else {
+      this.categoryData = {
+        id: crypto.randomUUID(),
+        name: '',
+        key: 'design',
+        icon: 'folder',
+        colorClass: 'realm-blue'
+      };
+      this.isEditing = false;
     }
+
+    console.log("Category: ", edit);
+    
   }
 
   resetForm() {
     this.categoryData = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       name: '',
       key: 'design',
       icon: 'folder',
@@ -69,6 +93,7 @@ export class EditCategoryComponent implements OnInit {
     }
   }
 
+
   async saveCategory() {
     if (!this.isFormValid()) {
       await this.showToast('Completa todos los campos', 'warning');
@@ -80,6 +105,9 @@ export class EditCategoryComponent implements OnInit {
     if (this.isEditing) {
       this.categoryService.update(this.categoryData.id, this.categoryData);
       await this.showToast('Categoría actualizada', 'success');
+
+      this.resetForm();
+      this.goToCategoriesList();
     } else {
       this.categoryService.create(this.categoryData);
       await this.showToast('Categoría creada', 'success');
@@ -91,6 +119,8 @@ export class EditCategoryComponent implements OnInit {
 
   cancelCategory() {
     // Aquí puedes resetear o navegar atrás
+    this.resetForm();
+    this.goToCategoriesList();
   }
 
   private async showToast(message: string, color: 'success' | 'warning' | 'danger') {

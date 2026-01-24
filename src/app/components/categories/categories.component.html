@@ -1,18 +1,35 @@
 <ion-content class="quest-content flex-container">
 
-  <!-- Iterar todas las categorías -->
   @for (categoria of categoryData; track categoria.id) {
-    <div class="card-wrapper">
-      <app-card-category 
-        [title]="categoria.name" 
-        [subtitle]="'Reino de ' + categoria.name" 
-        [level]="4" 
-        [progress]="3"
-        [color]="$any(categoria.colorClass)" 
-        [icon]="categoria.icon">
-      </app-card-category>
+    <ion-item-sliding #slidingItem class="card-wrapper sliding-card">
+      
+      <!-- Aquí metemos la card -->
+      <ion-item lines="none" class="item-card">
+        <app-card-category 
+          [title]="categoria.name" 
+          [subtitle]="'Reino de ' + categoria.name" 
+          [level]="4" 
+          [progress]="3"
+          [color]="$any(categoria.colorClass)" 
+          [icon]="categoria.icon">
+        </app-card-category>
+      </ion-item>
 
-    </div>
+      <!-- Swipe left → eliminar -->
+      <ion-item-options side="start">
+        <ion-item-option color="danger" (click)="deleteCategory(categoria.id); slidingItem.close()">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+      <!-- Swipe right → editar -->
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editCategory(categoria); slidingItem.close()">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
   }
 
 </ion-content>

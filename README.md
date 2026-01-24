@@ -79,7 +79,7 @@ src/app/
 ### Clonar e Instalar
 ```bash
 # Clonar el repositorio
-git clone https://github.com/tu-usuario/questforge.git
+git clone https://github.com/MiguelAPalaciosC/tareas.git
 cd questforge
 
 # Instalar dependencias
