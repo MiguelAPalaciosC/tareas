@@ -8,6 +8,7 @@ import { Quest } from 'src/app/common/models/quest.model';
 import { CardCategoryHorizontallyComponent } from '../shared/card-category-horizontally/card-category-horizontally.component';
 import { QuestService } from 'src/app/services/quest.service';
 import { QuestSharedService } from 'src/app/common/services/questshared.service';
+import { Category } from 'src/app/common/models/category.model';
 
 @Component({
   selector: 'app-quest-cards',
@@ -28,6 +29,7 @@ export class QuestCardsComponent implements OnInit {
   state$: Observable<ComponentState> = this.stateSubject.asObservable();
   @ViewChildren('cardWrapper', { read: ElementRef }) cardWrappers!: QueryList<ElementRef>;
   @ViewChildren('swipeFeedback', { read: ElementRef }) swipeFeedbacks!: QueryList<ElementRef>;
+  selectedCategoryNames: string[] = [];
 
   constructor(
     private gestureCtrl: GestureController,
@@ -38,42 +40,20 @@ export class QuestCardsComponent implements OnInit {
 
   ngOnInit() {
     console.log('QuestCardsComponent initialized');
-    this.questSharedService.refresh$.subscribe(() => this.loadQuests());
+
+    this.loadQuests();
+
+    this.questSharedService.refresh$.subscribe(() => {
+      this.applyCategoryFilter();
+    });
   }
+
 
   public loadQuests(): void {
     console.log('Loading quests...');
-
-    // Procesar todas las quests con difficultyArray y otras propiedades necesarias
-    const quests = this.questService.getAllQuests();
-    const processedQuests = quests.map(quest => ({
-      ...quest,
-      difficultyArray: this.getDifficultyArray(quest.difficulty),
-      completed: quest.status === 'completed',
-      glowClass: quest.colorClass || 'realm-green',
-      // Asegurar que tenga las propiedades necesarias para el template
-      colorClass: quest.colorClass || 'realm-green',
-      icon: quest.icon || 'terminal',
-      difficulty: quest.difficulty || 2,
-      xpReward: quest.xpReward || 250
-    }));
-
-    console.log('Processed quests:', processedQuests);
-
-    // Cargar inmediatamente (sin skeleton loading por ahora)
-    this.stateSubject.next({
-      activeTab: 'daily',
-      userXp: 65,
-      isLoading: false,
-      processedQuests: processedQuests
-    });
-
-    // Forzar detección de cambios después de cargar los datos
-    setTimeout(() => {
-      this.setupGestures();
-      this.cdr.detectChanges(); // Forzar detección de cambios
-    }, 200);
+    this.applyCategoryFilter();
   }
+
 
   getDifficultyArray(difficulty: number): boolean[] {
     return [
@@ -83,7 +63,7 @@ export class QuestCardsComponent implements OnInit {
     ];
   }
 
-  trackByQuestId(index: number, quest: Quest): number {
+  trackByQuestId(index: number, quest: Quest): string {
     return quest.id;
   }
 
@@ -167,29 +147,29 @@ export class QuestCardsComponent implements OnInit {
           gestureName: 'swipe',
 
           onMove: ev => {
-            
-          // mover tarjeta
-          cardRef.nativeElement.style.transform = `translateX(${ev.deltaX}px) rotate(${ev.deltaX / 20}deg)`;
 
-          if (feedbackEl) {
-            // izquierda = eliminar
-            if (ev.deltaX < 0) {
-              feedbackEl.style.backgroundColor = 'red';
-              feedbackEl.style.justifyContent = 'flex-end';
-              feedbackEl.querySelector('ion-icon')!.setAttribute('name', 'trash');
-              feedbackEl.style.opacity = '0.8';
+            // mover tarjeta
+            cardRef.nativeElement.style.transform = `translateX(${ev.deltaX}px) rotate(${ev.deltaX / 20}deg)`;
+
+            if (feedbackEl) {
+              // izquierda = eliminar
+              if (ev.deltaX < 0) {
+                feedbackEl.style.backgroundColor = 'red';
+                feedbackEl.style.justifyContent = 'flex-end';
+                feedbackEl.querySelector('ion-icon')!.setAttribute('name', 'trash');
+                feedbackEl.style.opacity = '0.8';
+              }
+              // derecha = completar
+              else if (ev.deltaX > 0) {
+                feedbackEl.style.backgroundColor = 'green';
+                feedbackEl.style.justifyContent = 'flex-start';
+                feedbackEl.querySelector('ion-icon')!.setAttribute('name', 'checkmark');
+                feedbackEl.style.opacity = '0.8';
+              } else {
+                feedbackEl.style.opacity = '0';
+              }
             }
-            // derecha = completar
-            else if (ev.deltaX > 0) {
-              feedbackEl.style.backgroundColor = 'green';
-              feedbackEl.style.justifyContent = 'flex-start';
-              feedbackEl.querySelector('ion-icon')!.setAttribute('name', 'checkmark');
-              feedbackEl.style.opacity = '0.8';
-            } else {
-              feedbackEl.style.opacity = '0';
-            }
-          }
-        },
+          },
           onEnd: ev => this.handleSwipe(ev, quest, cardRef.nativeElement)
         });
         gesture.enable(true);
@@ -238,4 +218,49 @@ export class QuestCardsComponent implements OnInit {
       cardEl.style.transition = 'transform 0.2s ease-out';
     }
   }
+
+  selectedCategoryKeys: string[] = [];
+
+  onCategorySelected(categories: Category[]) {
+    console.log('Categorías seleccionadas en QuestCards:', categories);
+
+    // Guardar los keys
+    this.selectedCategoryKeys = categories.map(c => c.name);
+
+    this.applyCategoryFilter();
+  }
+
+  private applyCategoryFilter(): void {
+    const allQuests = this.questService.getAllQuests();
+
+    const filteredQuests = this.selectedCategoryKeys.length === 0
+      ? allQuests // mostrar todas si no hay ninguna seleccionada
+      : allQuests.filter(q => this.selectedCategoryKeys.includes(q.category)); // comparar con q.category
+
+    const processedQuests = filteredQuests.map(quest => ({
+      ...quest,
+      difficultyArray: this.getDifficultyArray(quest.difficulty),
+      completed: quest.status === 'completed',
+      glowClass: quest.colorClass || 'realm-green',
+      colorClass: quest.colorClass || 'realm-green',
+      icon: quest.icon || 'terminal',
+      difficulty: quest.difficulty || 2,
+      xpReward: quest.xpReward || 250
+    }));
+
+    console.log('Quests filtradas:', processedQuests);
+
+    this.stateSubject.next({
+      ...this.stateSubject.value,
+      processedQuests,
+      isLoading: false
+    });
+
+    setTimeout(() => {
+      this.setupGestures();
+      this.cdr.detectChanges();
+    }, 100);
+  }
+
+
 }

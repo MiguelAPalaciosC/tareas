@@ -1,5 +1,5 @@
 export interface Category {
-  id: number;
+  id: string;
   key: 'design' | 'dev' | 'marketing' | 'primary' | 'innovation' | 'strategy' | 'heal' | 'study' | 'funny';
   name: string;
   colorClass: string;

@@ -2,7 +2,9 @@
 
 <ion-content class="quest-content">
   <!-- Skeleton Loading temporal -->
-  <app-card-category-horizontally [multiple]="true"></app-card-category-horizontally>
+  <app-card-category-horizontally [multiple]="true" (categorySelected)="onCategorySelected($event)">
+  </app-card-category-horizontally>
+
   @if (state.isLoading) {
   <div class="quest-list skeleton-container">
     <div *ngFor="let i of [1,2,3]" class="skeleton-card">

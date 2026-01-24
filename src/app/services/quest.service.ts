@@ -24,7 +24,7 @@ export class QuestService {
   }
 
   // Obtener una quest por ID
-  getQuestById(id: number): Quest | undefined {
+  getQuestById(id: string): Quest | undefined {
     return this.quest$.value.find(quest => quest.id === id);
   }
 
@@ -32,7 +32,7 @@ export class QuestService {
   createQuest(questData: Omit<Quest, 'id' | 'createdAt'>): Quest {
     const newQuest: Quest = {
       ...questData,
-      id: this.generateId(),
+      id: crypto.randomUUID(),
       createdAt: new Date()
     };
 
@@ -44,7 +44,7 @@ export class QuestService {
   }
 
   // Actualizar una quest existente
-  updateQuest(id: number, updates: Partial<Quest>): Quest | null {
+  updateQuest(id: string, updates: Partial<Quest>): Quest | null {
     const currentQuests = this.quest$.value;
     const index = currentQuests.findIndex(quest => quest.id === id);
     
@@ -68,7 +68,7 @@ export class QuestService {
   }
 
   // Eliminar una quest
-  deleteQuest(id: number): boolean {
+  deleteQuest(id: string): boolean {
     const currentQuests = this.quest$.value;
     const filteredQuests = currentQuests.filter(quest => quest.id !== id);
     
@@ -82,12 +82,12 @@ export class QuestService {
   }
 
   // Cambiar el estado de una quest
-  updateQuestStatus(id: number, status: Quest['status']): Quest | null {
+  updateQuestStatus(id: string, status: Quest['status']): Quest | null {
     return this.updateQuest(id, { status });
   }
 
   // Marcar quest como completada
-  completeQuest(id: number): Quest | null {
+  completeQuest(id: string): Quest | null {
     const quest = this.getQuestById(id);
     if (!quest) return null;
 

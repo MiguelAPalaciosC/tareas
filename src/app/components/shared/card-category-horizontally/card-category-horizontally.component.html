@@ -2,7 +2,7 @@
 
   <div class="categories-scroll">
 
-    @for (category of categories; track category.id) {
+    @for (category of categoryData; track category.id) {
     <div class="category-mini-card flex flex-col items-center justify-center" (click)="selectCategory(category)">
 
       <!-- Icono con foco detrás -->
