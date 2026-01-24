@@ -95,7 +95,6 @@ yarn install
 cp src/environments/environment.example.ts src/environments/environment.ts
 
 # Configurar si es necesario
-# (Por ahora no requiere variables de entorno específicas)
 ```
 
 ### Ejecutar en Desarrollo
