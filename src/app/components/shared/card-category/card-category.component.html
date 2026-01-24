@@ -1,0 +1,52 @@
+<!-- Card Category Component - Ionic Version -->
+<ion-card class="realm-card group categories-grid" [ngClass]="['neon-border', colorClass]">
+
+  <!-- Nivel Badge -->
+  <div class="level-badge-container absolute top-0 right-0 p-4 z-10">
+    <ion-badge [color]="getBadgeColor()" class="realm-badge px-3 py-1">
+      <ion-label class="level-text text-[10px] font-black uppercase italic">
+        Nivel {{ level }}
+      </ion-label>
+    </ion-badge>
+  </div>
+
+  <!-- Icono Principal -->
+  <div class="realm-icon-bg relative h-40 flex items-center justify-center overflow-hidden" [ngClass]="colorClass">
+    <ion-icon [name]="getIconName()" class="realm-icon-glow absolute text-[{{colorClass}}]/20 text-9xl -bottom-4 translate-y-4"></ion-icon>
+    <ion-icon [name]="getIconName()" class="realm-icon relative z-10 text-6xl"></ion-icon>
+  </div>
+
+  <!-- Contenido -->
+  <ion-card-content class="realm-content p-5 relative z-10 bg-gradient-to-t from-background-dark to-transparent">
+
+    <ion-card-title class="realm-title text-xl font-black italic tracking-tighter mb-1 uppercase" [ngClass]="colorClass">
+      {{ title }}
+    </ion-card-title>
+    <ion-card-subtitle class="realm-subtitle text-white/40 text-[10px] font-medium tracking-widest mb-4">
+      {{ subtitle }}
+    </ion-card-subtitle>
+
+    <!-- Progress Section -->
+    <div class="progress-section flex flex-col gap-1">
+
+      <!-- Barra de progreso -->
+      <ion-progress-bar 
+        [color]="getProgressColor()" 
+        [value]="progress / 100" 
+        class="realm-progress-bar h-2 rounded-full shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+      </ion-progress-bar>
+
+      <!-- Número de quests completados debajo de la barra -->
+      <div class="progress-completed flex justify-between mt-1">
+        <ion-label class="realm-label text-[10px] font-bold text-white/60">
+          QUESTS COMPLETADOS
+        </ion-label>
+        <ion-label class="realm-progress-text text-[10px] font-black" [style.color]="getProgressColor()">
+          {{ progress }}/100
+        </ion-label>
+      </div>
+
+    </div>
+
+  </ion-card-content>
+</ion-card>

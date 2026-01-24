@@ -1,0 +1,22 @@
+<ion-card class="categories-container px-4 py-3">
+
+  <div class="categories-scroll">
+
+    @for (category of categories; track category.id) {
+    <div class="category-mini-card flex flex-col items-center justify-center" (click)="selectCategory(category.id)">
+
+      <!-- Icono con foco detrás -->
+      <div class="icon-circle-wrapper" [ngClass]="category.colorClass">
+        <div class="icon-circle flex items-center justify-center"
+          [ngClass]="[category.colorClass, selectedCategories.includes(category.id) ? 'active' : '']" >
+          <ion-icon [name]="category.icon" class="category-icon"></ion-icon>
+        </div>
+      </div>
+
+      <span class="category-name text-xs mt-1 text-center">{{ category.name }}</span>
+    </div>
+    }
+
+  </div>
+
+</ion-card>

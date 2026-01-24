@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Firestore } from './firestore';
+import { Firestore } from './firestore.service';
 
 describe('Firestore', () => {
   let service: Firestore;
