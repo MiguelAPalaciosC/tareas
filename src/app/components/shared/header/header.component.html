@@ -1,0 +1,40 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="header-toolbar">
+    <div class="header-content">
+      
+      <!-- Profile Section -->
+      <div class="profile-section">
+        <ion-avatar class="user-avatar">
+          <img 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbcejDYSvoCq8Y0cO8rI49jHV60pkHXbl3N5ugehoZAZxmA-kPh_h-r_VnU-CAKgRrlJqduAdWClM1BQt4RgksjIBHUDy2CBFxeM9TyM4Q3JrUsR5li1Ar4FX_wqbE1MLk_jEFWqaSkSkHTtStCkbZYe6IWMCmwqh_5G8a96kWbBmO77rjpBGO5Q5uQkK-hFCFgz_uozu_EV02h3ln0VCn88HpuuvfgAlmg8POmU3laeUNHHkyf8VLI49EkouCjBl7-uY47OpY1ZQ-?w=40&h=40"
+            srcset="https://lh3.googleusercontent.com/aida-public/AB6AXuAbcejDYSvoCq8Y0cO8rI49jHV60pkHXbl3N5ugehoZAZxmA-kPh_h-r_VnU-CAKgRrlJqduAdWClM1BQt4RgksjIBHUDy2CBFxeM9TyM4Q3JrUsR5li1Ar4FX_wqbE1MLk_jEFWqaSkSkHTtStCkbZYe6IWMCmwqh_5G8a96kWbBmO77rjpBGO5Q5uQkK-hFCFgz_uozu_EV02h3ln0VCn88HpuuvfgAlmg8POmU3laeUNHHkyf8VLI49EkouCjBl7-uY47OpY1ZQ-?w=40&h=40 1x, https://lh3.googleusercontent.com/aida-public/AB6AXuAbcejDYSvoCq8Y0cO8rI49jHV60pkHXbl3N5ugehoZAZxmA-kPh_h-r_VnU-CAKgRrlJqduAdWClM1BQt4RgksjIBHUDy2CBFxeM9TyM4Q3JrUsR5li1Ar4FX_wqbE1MLk_jEFWqaSkSkHTtStCkbZYe6IWMCmwqh_5G8a96kWbBmO77rjpBGO5Q5uQkK-hFCFgz_uozu_EV02h3ln0VCn88HpuuvfgAlmg8POmU3laeUNHHkyf8VLI49EkouCjBl7-uY47OpY1ZQ-?w=80&h=80 2x"
+            loading="lazy" 
+            fetchpriority="low" 
+            alt="Profile" 
+            decoding="async">
+        </ion-avatar>
+        
+        <div class="profile-info">
+          <h2 class="username">{{ userName }}</h2>
+          <div class="xp-bar-container">
+            <div class="xp-bar">
+              <div class="xp-progress" [style.width.%]="userProgress"></div>
+            </div>
+            <span class="xp-text">{{ userProgress }}%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streak Badge -->
+      <div class="streak-badge">
+        <ion-icon name="flame" class="streak-icon"></ion-icon>
+        <span class="streak-text">7 DÍAS RACHA</span>
+      </div>
+
+      <!-- Menu Button -->
+      <ion-menu-button class="nav-btn" menu="main">
+        <ion-icon name="menu" slot="icon-only"></ion-icon>
+      </ion-menu-button>
+    </div>
+  </ion-toolbar>
+</ion-header>

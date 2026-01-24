@@ -1,0 +1,382 @@
+/* Card Category Styles - Ionic Compatible */
+
+/* Variables de color personalizadas */
+.realm-green {
+    --realm-color: #58ee2b;
+    --realm-color-light: rgba(88, 238, 43, 0.2);
+    --realm-color-medium: rgba(88, 238, 43, 0.5);
+}
+
+.realm-blue {
+    --realm-color: #3b82f6;
+    --realm-color-light: rgba(59, 130, 246, 0.2);
+    --realm-color-medium: rgba(59, 130, 246, 0.5);
+}
+
+.realm-purple {
+    --realm-color: #a855f7;
+    --realm-color-light: rgba(168, 85, 247, 0.2);
+    --realm-color-medium: rgba(168, 85, 247, 0.5);
+}
+
+.realm-orange {
+    --realm-color: #f97316;
+    --realm-color-light: rgba(249, 115, 22, 0.2);
+    --realm-color-medium: rgba(249, 115, 22, 0.5);
+}
+
+/* Card principal */
+ion-card.realm-card {
+    --background: rgba(15, 23, 42, 0.8);
+    --border-width: 1px;
+    --border-radius: 16px;
+    margin: 8px auto;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    padding: 5px;
+    max-width: 100%;
+}
+
+/* Neon border effect */
+ion-card.realm-card.neon-border {
+    border: 1px solid var(--realm-color);
+    box-shadow:
+        0 0 20px var(--realm-color-medium),
+        0 0 40px var(--realm-color-light),
+        inset 0 0 20px var(--realm-color-light);
+}
+
+ion-card.realm-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 4px 30px var(--realm-color-medium),
+        0 0 60px var(--realm-color-light),
+        inset 0 0 30px var(--realm-color-light);
+}
+
+ion-card.realm-card:active {
+    transform: translateY(-2px);
+}
+
+/* Level Badge */
+.level-badge-container {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+}
+
+ion-badge.realm-badge {
+    --background: var(--realm-color-light);
+    --color: var(--realm-color);
+    --border-radius: 8px;
+    --padding-top: 4px;
+    --padding-bottom: 4px;
+    --padding-start: 12px;
+    --padding-end: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    border: 1px solid var(--realm-color-medium);
+    backdrop-filter: blur(10px);
+}
+
+.level-text {
+    margin: 0;
+    font-weight: 900;
+}
+
+/* Icon Container */
+.realm-icon-bg {
+    height: 120px;
+    background: linear-gradient(to bottom,
+            var(--realm-color-light),
+            transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.realm-icon-glow {
+    position: absolute;
+    font-size: 6rem;
+    color: var(--realm-color);
+    opacity: 0.15;
+    bottom: -1rem;
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.realm-icon {
+    font-size: 3rem;
+    color: var(--realm-color);
+    z-index: 2;
+    position: relative;
+    filter: drop-shadow(0 0 10px var(--realm-color-medium));
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        opacity: 0.15;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.25;
+        transform: scale(1.05);
+    }
+}
+
+/* Content Styles */
+ion-card-content.realm-content {
+    padding: 20px;
+    background: linear-gradient(to top,
+            rgba(15, 23, 42, 0.9),
+            transparent);
+}
+
+ion-card-title.realm-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin: 0 0 4px 0;
+    color: var(--ion-color-light);
+}
+
+ion-card-title.realm-title.realm-green {
+    color: #58ee2b;
+    text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-title.realm-title.realm-blue {
+    color: #3b82f6;
+    text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-title.realm-title.realm-purple {
+    color: #a855f7;
+    text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-title.realm-title.realm-orange {
+    color: #f97316;
+    text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-subtitle.realm-subtitle {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 0 16px 0;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Progress Section */
+.progress-section {
+    margin-top: 16px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.realm-label {
+    font-size: 0.625rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+ion-badge.realm-progress-text {
+    --background: transparent;
+    --color: var(--realm-color);
+    font-size: 0.875rem;
+    font-weight: 700;
+    min-width: auto;
+}
+
+/* Progress Bar Ionic */
+ion-progress-bar.realm-progress-bar {
+    --background: rgba(255, 255, 255, 0.1);
+    --progress-background: var(--realm-color);
+    --buffer-background: rgba(255, 255, 255, 0.05);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+ion-progress-bar.realm-progress-bar::part(progress) {
+    background: var(--realm-color);
+    box-shadow: 0 0 12px var(--realm-color);
+    transition: width 0.6s ease;
+}
+
+/* Color específico para progress bars */
+ion-progress-bar.realm-progress-bar[color="success"] {
+    --progress-background: #58ee2b;
+}
+
+ion-progress-bar.realm-progress-bar[color="primary"] {
+    --progress-background: #3b82f6;
+}
+
+ion-progress-bar.realm-progress-bar[color="secondary"] {
+    --progress-background: #a855f7;
+}
+
+ion-progress-bar.realm-progress-bar[color="warning"] {
+    --progress-background: #f97316;
+}
+
+/* Hover Effects para la card */
+ion-card.realm-card:hover .realm-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px var(--realm-color));
+}
+
+ion-card.realm-card:hover .realm-title {
+    text-shadow: 0 0 20px var(--realm-color);
+}
+
+ion-card.realm-card:hover .realm-progress-text {
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    ion-card.realm-card {
+        margin: 6px;
+        --border-radius: 12px;
+    }
+
+    .realm-icon-bg {
+        height: 100px;
+    }
+
+    .realm-icon {
+        font-size: 2.5rem;
+    }
+
+    .realm-icon-glow {
+        font-size: 5rem;
+    }
+
+    ion-card-title.realm-title {
+        font-size: 1.1rem;
+    }
+
+    ion-card-content.realm-content {
+        padding: 16px;
+    }
+
+    .level-badge-container {
+        top: 12px;
+        right: 12px;
+    }
+
+    ion-badge.realm-badge {
+        font-size: 9px;
+        --padding-top: 3px;
+        --padding-bottom: 3px;
+        --padding-start: 10px;
+        --padding-end: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    ion-card.realm-card {
+        margin: 4px;
+    }
+
+    .realm-icon-bg {
+        height: 80px;
+    }
+
+    .realm-icon {
+        font-size: 2rem;
+    }
+
+    .realm-icon-glow {
+        font-size: 4rem;
+    }
+
+    ion-card-title.realm-title {
+        font-size: 1rem;
+    }
+
+    ion-card-content.realm-content {
+        padding: 12px;
+    }
+}
+
+/* Focus y accesibilidad */
+ion-card.realm-card:focus-visible {
+    outline: 2px solid var(--realm-color);
+    outline-offset: 2px;
+}
+
+/* Animaciones adicionales */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+ion-card.realm-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Efectos de brillo */
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+ion-card.realm-card.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.1),
+            transparent);
+    animation: shimmer 2s infinite;
+}
+
+/* Mejoras táctiles para móviles */
+@media (hover: none) {
+    ion-card.realm-card:active {
+        transform: scale(0.98);
+    }
+
+    .realm-icon:active {
+        transform: scale(1.05);
+    }
+}

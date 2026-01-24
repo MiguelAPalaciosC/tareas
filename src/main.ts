@@ -1,6 +1,37 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { 
+  flame, 
+  chevronDown, 
+  add, 
+  businessOutline, 
+  sunny, 
+  calendarOutline, 
+  shieldOutline, 
+  cutOutline, 
+  terminalOutline, 
+  brushOutline,
+  grid,
+  person,
+  cloud,
+  server,
+  globe,
+  phonePortrait,
+  colorPalette,
+  sync,
+  shieldCheckmark,
+  bug,
+  cube,
+  analytics,
+  barChart,
+  people,
+  mic,
+  star,
+  code,
+  menu
+} from 'ionicons/icons';
 
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
@@ -11,6 +42,37 @@ import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { getStorage, provideStorage } from '@angular/fire/storage';
 import { getRemoteConfig, provideRemoteConfig } from '@angular/fire/remote-config';
 import { environment } from './environments/environment.prod';
+
+addIcons({ 
+  flame, 
+  chevronDown, 
+  add, 
+  businessOutline, 
+  sunny, 
+  calendarOutline, 
+  shieldOutline, 
+  cutOutline, 
+  terminalOutline, 
+  brushOutline,
+  grid,
+  person,
+  cloud,
+  server,
+  globe,
+  phonePortrait,
+  colorPalette,
+  sync,
+  shieldCheckmark,
+  bug,
+  cube,
+  analytics,
+  barChart,
+  people,
+  mic,
+  star,
+  code,
+  menu
+});
 
 bootstrapApplication(AppComponent, {
   providers: [

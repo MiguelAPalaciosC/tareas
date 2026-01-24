@@ -1,0 +1,86 @@
+@if (state$ | async; as state) {
+
+<ion-content class="quest-content">
+  <!-- Skeleton Loading temporal -->
+   <app-card-category-horizontally></app-card-category-horizontally>
+  @if (state.isLoading) {
+  <div class="quest-list skeleton-container">
+    <div *ngFor="let i of [1,2,3]" class="skeleton-card">
+      <div class="skeleton-header"></div>
+      <div class="skeleton-body"></div>
+      <div class="skeleton-footer"></div>
+    </div>
+  </div>
+  } @else {
+  <div class="quest-list">
+    @for (quest of state.processedQuests; track quest.id) {
+    <div class="quest-wrapper" [class.completed]="quest.completed">
+      <div class="quest-card" [ngClass]="quest.glowClass">
+        <div class="quest-header">
+          <span class="category-badge" [ngClass]="quest.colorClass">{{quest.category}}</span>
+          <div class="difficulty-stars">
+            @for (star of quest.difficultyArray; track $index) {
+            <ion-icon name="flame" [class.active]="star" [ngClass]="quest.colorClass"></ion-icon>
+            }
+          </div>
+        </div>
+
+        <div class="quest-body">
+          <div class="quest-icon-container" [ngClass]="quest.colorClass + '-bg'">
+            <ion-icon [name]="quest.icon" class="quest-icon"></ion-icon>
+          </div>
+          <div class="quest-info">
+            <h3 class="quest-title">{{quest.title}}</h3>
+            <p class="quest-description">{{quest.description}}</p>
+          </div>
+        </div>
+
+        @if (!quest.completed && quest.reward) {
+        <div class="quest-footer">
+          <div class="reward-section">
+            <span class="reward-label">Recompensa</span>
+            <div class="reward-badge">{{quest.reward}}</div>
+          </div>
+          @if (quest.badges && quest.badges.length > 0) {
+          <div class="badges-section">
+            @for (badge of quest.badges; track $index) {
+            <div class="badge-item">{{badge}}</div>
+            }
+          </div>
+          }
+        </div>
+        }
+
+        @if (quest.progress !== undefined) {
+        <div class="progress-section">
+          <div class="progress-bar">
+            <div class="progress-fill" [ngClass]="quest.colorClass + '-progress'" [style.width.%]="quest.progress"></div>
+          </div>
+          @if (quest.timeLeft) {
+          <span class="time-left" [ngClass]="quest.colorClass + '-text'">{{quest.timeLeft}}</span>
+          }
+        </div>
+        }
+      </div>
+
+      @if (quest.completed) {
+      <div class="completion-overlay">
+        <ion-icon name="cut-outline" class="completion-icon"></ion-icon>
+        <span class="completion-text">MISIÓN CUMPLIDA</span>
+      </div>
+      }
+    </div>
+    }
+  </div>
+  }
+
+  <div class="explore-more">
+    <div class="divider-line"></div>
+    <div class="explore-icon">
+      <ion-icon name="chevron-down"></ion-icon>
+    </div>
+    <p class="explore-text">Explorar más misiones</p>
+  </div>
+</ion-content>
+
+}

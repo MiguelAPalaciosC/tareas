@@ -1,11 +1,36 @@
 import { Routes } from '@angular/router';
+import { CategoriesComponent } from './components/categories/categories.component';
+import { QuestCardsComponent } from './components/quest-cards/quest-cards.component';
 
 export const routes: Routes = [
   {
-    path: '', loadComponent: () => import('./main/main.page').then(m => m.MainPage)
+    path: '',
+    component: QuestCardsComponent,
+    pathMatch: 'full'
   },
   {
-    path: 'task-list',
-    loadComponent: () => import('./task-list/task-list.page').then( m => m.TaskListPage)
+    path: 'categories',
+    component: CategoriesComponent
+  },
+  {
+    path: 'quests',
+    component: QuestCardsComponent
+  },
+  {
+    path: 'quests/monthly',
+    component: QuestCardsComponent
+  },
+  {
+    path: 'quests/add',
+    component: QuestCardsComponent
+  },
+  {
+    path: 'profile',
+    component: QuestCardsComponent
+  },
+  {
+    path: '**',
+    redirectTo: '',
+    pathMatch: 'full'
   }
 ];

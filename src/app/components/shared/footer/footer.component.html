@@ -1,0 +1,49 @@
+<ion-footer class="ion-no-border">
+  <ion-toolbar class="footer-toolbar">
+    <div class="nav-container">
+      
+      <!-- Categorías -->
+      <button 
+        class="nav-button" 
+        [class.active]="isTabActive('categories')"
+        (click)="setActiveTab('categories')">
+        <ion-icon name="grid" class="nav-icon"></ion-icon>
+        <span class="nav-label">Categorías</span>
+      </button>
+
+      <!-- Diarios -->
+      <button 
+        class="nav-button" 
+        [class.active]="isTabActive('daily')"
+        (click)="setActiveTab('daily')">
+        <ion-icon name="sunny" class="nav-icon"></ion-icon>
+        <span class="nav-label">Diarios</span>
+      </button>
+
+      <!-- Botón Agregar (centrado) -->
+      <div class="add-button-container">
+        <button class="add-button" (click)="addQuest()">
+          <ion-icon name="add" class="add-icon"></ion-icon>
+        </button>
+      </div>
+
+      <!-- Mensuales -->
+      <button 
+        class="nav-button" 
+        [class.active]="isTabActive('monthly')"
+        (click)="setActiveTab('monthly')">
+        <ion-icon name="calendar" class="nav-icon"></ion-icon>
+        <span class="nav-label">Mensuales</span>
+      </button>
+
+      <!-- Perfil -->
+      <button 
+        class="nav-button" 
+        [class.active]="isTabActive('profile')"
+        (click)="setActiveTab('profile')">
+        <ion-icon name="person" class="nav-icon"></ion-icon>
+        <span class="nav-label">Perfil</span>
+      </button>
+    </div>
+  </ion-toolbar>
+</ion-footer>
