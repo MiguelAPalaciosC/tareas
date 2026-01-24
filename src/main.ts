@@ -2,7 +2,10 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
+import { defineCustomElements } from 'ionicons/dist/loader';
 import { 
+  rocketOutline,
+  megaphoneOutline,
   flame, 
   chevronDown, 
   add, 
@@ -44,6 +47,8 @@ import { getRemoteConfig, provideRemoteConfig } from '@angular/fire/remote-confi
 import { environment } from './environments/environment.prod';
 
 addIcons({ 
+  rocketOutline,
+  megaphoneOutline,
   flame, 
   chevronDown, 
   add, 
@@ -73,6 +78,8 @@ addIcons({
   code,
   menu
 });
+
+defineCustomElements(window);
 
 bootstrapApplication(AppComponent, {
   providers: [

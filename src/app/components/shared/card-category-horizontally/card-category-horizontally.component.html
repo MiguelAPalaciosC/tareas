@@ -3,12 +3,12 @@
   <div class="categories-scroll">
 
     @for (category of categories; track category.id) {
-    <div class="category-mini-card flex flex-col items-center justify-center" (click)="selectCategory(category.id)">
+    <div class="category-mini-card flex flex-col items-center justify-center" (click)="selectCategory(category)">
 
       <!-- Icono con foco detrás -->
       <div class="icon-circle-wrapper" [ngClass]="category.colorClass">
         <div class="icon-circle flex items-center justify-center"
-          [ngClass]="[category.colorClass, selectedCategories.includes(category.id) ? 'active' : '']" >
+          [ngClass]="[category.colorClass, selectedCategoryIds.includes(category.id) ? 'active' : '']" >
           <ion-icon [name]="category.icon" class="category-icon"></ion-icon>
         </div>
       </div>

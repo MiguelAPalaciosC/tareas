@@ -1,0 +1,581 @@
+.icon-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  gap: 8px;
+}
+
+.icon-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-color: var(--ion-color-light);
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  font-size: 2rem;
+}
+
+.icon-btn.selected {
+  border-color: var(--ion-color-primary);
+  background-color: var(--ion-color-primary-shade);
+  color: white;
+}
+
+.icon-btn ion-icon {
+  pointer-events: none;
+}
+
+.realm-green {
+  --realm-color: #58ee2b;
+  --realm-color-light: rgba(88, 238, 43, 0.2);
+  --realm-color-medium: rgba(88, 238, 43, 0.5);
+}
+
+.realm-blue {
+  --realm-color: #3b82f6;
+  --realm-color-light: rgba(59, 130, 246, 0.2);
+  --realm-color-medium: rgba(59, 130, 246, 0.5);
+}
+
+.realm-purple {
+  --realm-color: #a855f7;
+  --realm-color-light: rgba(168, 85, 247, 0.2);
+  --realm-color-medium: rgba(168, 85, 247, 0.5);
+}
+
+.realm-orange {
+  --realm-color: #f97316;
+  --realm-color-light: rgba(249, 115, 22, 0.2);
+  --realm-color-medium: rgba(249, 115, 22, 0.5);
+}
+
+/* Custom color classes */
+.quest-blue {
+  color: #3b82f6;
+}
+
+.quest-purple {
+  color: #a855f7;
+}
+
+.quest-orange {
+  color: #f97316;
+}
+
+.quest-green {
+  color: #58ee2b;
+}
+
+/* Background */
+.fixed-background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  filter: grayscale(1);
+  mix-blend-mode: overlay;
+  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBATNEfNkGKfGFBU4OYEORz0hrePVdqZI5lyFHS8wdS6poJttvxknmcSiRZ57_Cq4RuPLoq2tbRFMY41Nc6eRAwIQBXCxw0SXKkVc4F_w7aZWQ7mHJMTxhW3UQLDUUDD_aOsbpi06Ikb9TIcGaYFE29Fpr62aA_c7p1hvg9Eg6HYGXVVEPMufTQ33xELQGjbEu0wrWy78G6tHMGAG-0ddMc7xzcdwkWH-ykegfSosa1_hOKVI3grR3j9VP0--_8KskQpL1KJG1KKgp1');
+  background-size: cover;
+  z-index: 0;
+}
+
+/* Header styles */
+.realm-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(13, 20, 11, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.realm-title {
+  font-size: 0.875rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+}
+
+.header-icon {
+  color: #58ee2b;
+  font-size: 24px;
+}
+
+/* Card wrapper from categories */
+.card-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+/* Realm card styles following categories pattern */
+ion-card.realm-card {
+  --background: rgba(15, 23, 42, 0.8);
+  --border-width: 1px;
+  --border-radius: 16px;
+  margin: 8px auto;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  padding: 5px;
+  max-width: 100%;
+}
+
+ion-card.realm-card.neon-border {
+  border: 1px solid var(--realm-color);
+  box-shadow:
+    0 0 20px var(--realm-color-medium),
+    0 0 40px var(--realm-color-light),
+    inset 0 0 20px var(--realm-color-light);
+}
+
+ion-card.realm-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 4px 30px var(--realm-color-medium),
+    0 0 60px var(--realm-color-light),
+    inset 0 0 30px var(--realm-color-light);
+}
+
+/* Icon background from categories */
+.realm-icon-bg {
+  height: 120px;
+  background: linear-gradient(to bottom,
+      var(--realm-color-light),
+      transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.realm-icon-glow {
+  position: absolute;
+  font-size: 6rem;
+  color: var(--realm-color);
+  opacity: 0.15;
+  bottom: -1rem;
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.realm-icon {
+  font-size: 3rem;
+  color: var(--realm-color);
+  z-index: 2;
+  position: relative;
+  filter: drop-shadow(0 0 10px var(--realm-color-medium));
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.25;
+    transform: scale(1.05);
+  }
+}
+
+/* Content styles from categories */
+ion-card-content.realm-content {
+  padding: 20px;
+  background: linear-gradient(to top,
+      rgba(15, 23, 42, 0.9),
+      transparent);
+}
+
+ion-card-title.realm-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin: 0 0 4px 0;
+  color: var(--realm-color);
+  text-shadow: 0 0 10px var(--realm-color);
+}
+
+ion-card-subtitle.realm-subtitle {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 16px 0;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Progress section from categories */
+.progress-section {
+  margin-top: 16px;
+}
+
+ion-progress-bar.realm-progress-bar {
+  --background: rgba(255, 255, 255, 0.1);
+  --progress-background: var(--realm-color);
+  --buffer-background: rgba(255, 255, 255, 0.05);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+ion-progress-bar.realm-progress-bar::part(progress) {
+  background: var(--realm-color);
+  box-shadow: 0 0 12px var(--realm-color);
+  transition: width 0.6s ease;
+}
+
+.realm-label {
+  font-size: 0.625rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.realm-progress-text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--realm-color);
+}
+
+/* Form field styles */
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Input container */
+.input-container {
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.input-container.neon-focus:focus-within {
+  border-color: var(--realm-color);
+  box-shadow: 0 0 15px var(--realm-color-light);
+}
+
+.input-icon {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.neon-focus:focus-within .input-icon {
+  color: var(--realm-color);
+}
+
+.realm-input {
+  background: transparent;
+  border: none;
+  --background: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  --placeholder-color: rgba(255, 255, 255, 0.2);
+  --color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  width: 100%;
+}
+
+/* Kingdom selector */
+.kingdom-selector {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.kingdom-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.kingdom-btn {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.4;
+}
+
+.kingdom-btn.active {
+  opacity: 1;
+}
+
+.kingdom-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  transition: all 0.3s ease;
+}
+
+.kingdom-btn.active .kingdom-icon {
+  background: var(--realm-color);
+  border: 2px solid var(--realm-color);
+  color: #000000;
+  box-shadow: 0 0 15px var(--realm-color-medium);
+}
+
+.kingdom-name {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.3s ease;
+}
+
+.kingdom-btn.active .kingdom-name {
+  color: var(--realm-color);
+}
+
+/* Difficulty selector */
+.difficulty-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 12px 16px;
+  height: 50px;
+  justify-content: center;
+}
+
+.difficulty-flame {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.difficulty-flame.active {
+  color: var(--realm-color);
+}
+
+/* Category selector */
+.category-selector {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 12px 16px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.category-selector:focus-within {
+  border-color: var(--realm-color);
+  box-shadow: 0 0 15px var(--realm-color-light);
+}
+
+.category-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.dropdown-icon {
+  color: var(--realm-color);
+  font-size: 18px;
+}
+
+/* Tags */
+.tag-badge {
+  background: var(--realm-color-light);
+  border: 1px solid var(--realm-color);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--realm-color);
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+/* Flex utilities */
+.flex {
+  display: flex;
+}
+
+.gap-3 {
+  gap: 12px;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* Cancel button */
+.cancel-btn {
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: 50%;
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 59, 48, 0.1);
+  border-color: rgba(255, 59, 48, 0.3);
+  color: #ff3b30;
+  transform: scale(1.02);
+}
+
+.cancel-btn:active {
+  transform: scale(0.95);
+}
+
+.cancel-icon {
+  font-size: 20px;
+}
+
+/* Forge button */
+.forge-btn {
+  padding: 20px 0;
+  background: var(--realm-color);
+  color: #000000;
+  font-weight: 900;
+  font-size: 0.875rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px var(--realm-color-medium);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  width: 50%;
+}
+
+.forge-btn:hover:not(:disabled) {
+  transform: scale(1.02);
+  box-shadow: 0 15px 40px var(--realm-color-medium);
+}
+
+.forge-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.forge-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.forge-icon {
+  font-weight: 900;
+}
+
+
+
+/* Responsive design */
+@media (max-width: 768px) {
+  ion-card.realm-card {
+    margin: 6px;
+    --border-radius: 12px;
+  }
+
+  .realm-icon-bg {
+    height: 100px;
+  }
+
+  .realm-icon {
+    font-size: 2.5rem;
+  }
+
+  .realm-icon-glow {
+    font-size: 5rem;
+  }
+
+  ion-card-title.realm-title {
+    font-size: 1.1rem;
+  }
+
+  ion-card-content.realm-content {
+    padding: 16px;
+  }
+
+  .kingdom-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+
+  .kingdom-name {
+    font-size: 0.5rem;
+  }
+}
+
+/* Ionic integration fixes */
+ion-content {
+  --background: #0d140b;
+}
+
+ion-header {
+  background: rgba(13, 20, 11, 0.8);
+}
+
+ion-toolbar {
+  --background: transparent;
+}
+
+ion-input {
+  --background: transparent;
+}
+
+ion-icon {
+  color: inherit;
+}

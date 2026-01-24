@@ -23,36 +23,55 @@ import {
   ]
 })
 export class CardCategoryComponent implements OnInit {
-  
+
   @Input() title: string = 'Nombre de la categoría';
   @Input() subtitle: string = 'Descripción breve';
   @Input() level: number = 1;
   @Input() progress: number = 50; // 0 a 100
-  @Input() color: 'primary' | 'realm-design' | 'realm-dev' | 'realm-marketing' = 'primary';
+  @Input() color:
+    | 'primary'
+    | 'realm-design'
+    | 'realm-dev'
+    | 'realm-marketing'
+    | 'realm-circle'
+    | 'realm-innovation'
+    | 'realm-heal'
+    | 'realm-study'
+    | 'realm-funny' = 'primary';
   @Input() icon: string = 'star';
 
-  constructor() {}
+  constructor() { }
 
-  ngOnInit() {}
+  ngOnInit() { }
 
-  // Método para obtener el color del badge
+  // Color del badge según colorClass
   getBadgeColor(): string {
     switch (this.color) {
       case 'primary': return 'success';
       case 'realm-design': return 'primary';
       case 'realm-dev': return 'secondary';
       case 'realm-marketing': return 'warning';
+      case 'realm-circle': return 'tertiary';
+      case 'realm-innovation': return 'success';
+      case 'realm-heal': return 'medium';
+      case 'realm-study': return 'tertiary';
+      case 'realm-funny': return 'warning';
       default: return 'success';
     }
   }
 
-  // Método para obtener el color de la barra de progreso
+  // Color de la barra de progreso
   getProgressColor(): string {
     switch (this.color) {
       case 'primary': return 'success';
       case 'realm-design': return 'primary';
       case 'realm-dev': return 'secondary';
       case 'realm-marketing': return 'warning';
+      case 'realm-circle': return 'tertiary';
+      case 'realm-innovation': return 'success';
+      case 'realm-heal': return 'medium';
+      case 'realm-study': return 'tertiary';
+      case 'realm-funny': return 'warning';
       default: return 'success';
     }
   }
@@ -62,7 +81,11 @@ export class CardCategoryComponent implements OnInit {
     // Mapeo de iconos personalizados a iconos Ionic
     const iconMap: { [key: string]: string } = {
       'star': 'star',
+      'school': 'school',
+      'happy': 'happy',
+      'rocket': 'rocket',
       'code': 'code',
+      'heart': 'heart',
       'terminal': 'terminal',
       'brush': 'brush',
       'palette': 'palette',
@@ -103,10 +126,21 @@ export class CardCategoryComponent implements OnInit {
         return 'realm-purple';
       case 'realm-marketing':
         return 'realm-orange';
+      case 'realm-circle':
+        return 'realm-circle';
+      case 'realm-innovation':
+        return 'realm-innovation';
+      case 'realm-heal':
+        return 'realm-heal';
+      case 'realm-study':
+        return 'realm-study';
+      case 'realm-funny':
+        return 'realm-funny';
       default:
         return 'realm-green';
     }
   }
+
 
   // Método para obtener el color hexadecimal (útil para estilos personalizados)
   getColorHex(): string {

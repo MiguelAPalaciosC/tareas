@@ -1,14 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {IonContent, IonCardContent } from '@ionic/angular/standalone';
+import {IonContent } from '@ionic/angular/standalone';
 import { CardCategoryComponent } from '../shared/card-category/card-category.component';
+import { CategoryService } from 'src/app/common/services/category.service';
+import { Category } from 'src/app/common/models/category.model';
 
 @Component({
   selector: 'app-categories',
   templateUrl: './categories.component.html',
   styleUrls: ['./categories.component.scss'],
   standalone: true,
-  imports: [IonCardContent, 
+  imports: [ 
     CommonModule,
     IonContent,
     CardCategoryComponent
@@ -16,10 +18,14 @@ import { CardCategoryComponent } from '../shared/card-category/card-category.com
 })
 export class CategoriesComponent implements OnInit {
 
-  constructor() { }
+  constructor(private categoryService: CategoryService) { }
+
+  categoryData: Category[] = [];
 
   ngOnInit() {
-    console.log('CATEGORIES LOADED');
+    
+    this.categoryData = this.categoryService.getAll();
+    console.log('CATEGORIES LOADED: ', this.categoryData);
   }
 
 }

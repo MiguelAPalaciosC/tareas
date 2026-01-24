@@ -1,71 +1,18 @@
 <ion-content class="quest-content flex-container">
 
-  <!-- Header Section -->
-  <div class="card-wrapper">
-    <app-card-category title="Creative Forge" subtitle="Reino de Diseño" [level]="4" [progress]="60"
-      color="realm-design" icon="brush">
-    </app-card-category>
-  </div>
+  <!-- Iterar todas las categorías -->
+  @for (categoria of categoryData; track categoria.id) {
+    <div class="card-wrapper">
+      <app-card-category 
+        [title]="categoria.name" 
+        [subtitle]="'Reino de ' + categoria.name" 
+        [level]="4" 
+        [progress]="3"
+        [color]="$any(categoria.colorClass)" 
+        [icon]="categoria.icon">
+      </app-card-category>
 
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
-  <div class="card-wrapper">
-    <app-card-category title="Logic Tower" subtitle="Reino de Desarrollo" [level]="7" [progress]="85" color="realm-dev"
-      icon="terminal-outline">
-    </app-card-category>
-  </div>
-
+    </div>
+  }
 
 </ion-content>

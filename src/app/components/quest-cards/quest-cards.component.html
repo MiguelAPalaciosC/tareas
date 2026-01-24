@@ -2,7 +2,7 @@
 
 <ion-content class="quest-content">
   <!-- Skeleton Loading temporal -->
-   <app-card-category-horizontally></app-card-category-horizontally>
+  <app-card-category-horizontally [multiple]="true"></app-card-category-horizontally>
   @if (state.isLoading) {
   <div class="quest-list skeleton-container">
     <div *ngFor="let i of [1,2,3]" class="skeleton-card">
@@ -14,7 +14,11 @@
   } @else {
   <div class="quest-list">
     @for (quest of state.processedQuests; track quest.id) {
-    <div class="quest-wrapper" [class.completed]="quest.completed">
+    <div class="quest-wrapper" #cardWrapper [class.completed]="quest.completed">
+      <div class="swipe-feedback" #swipeFeedback>
+        <ion-icon name="" class="feedback-icon"></ion-icon>
+      </div>
+
       <div class="quest-card" [ngClass]="quest.glowClass">
         <div class="quest-header">
           <span class="category-badge" [ngClass]="quest.colorClass">{{quest.category}}</span>
@@ -54,7 +58,8 @@
         @if (quest.progress !== undefined) {
         <div class="progress-section">
           <div class="progress-bar">
-            <div class="progress-fill" [ngClass]="quest.colorClass + '-progress'" [style.width.%]="quest.progress"></div>
+            <div class="progress-fill" [ngClass]="quest.colorClass + '-progress'" [style.width.%]="quest.progress">
+            </div>
           </div>
           @if (quest.timeLeft) {
           <span class="time-left" [ngClass]="quest.colorClass + '-text'">{{quest.timeLeft}}</span>
