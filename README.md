@@ -72,54 +72,88 @@ src/app/
 ##  Funcionalidad
 
 **Pagina inicial (Lista de Tareas)**
+```
 ![Lista de Tareas](img/image.png)
+```
 
 **Tarea individual**
+```
 ![Tarea individual](img/image-1.png)
+```
 
 **Lista filtro de Categorias**
 - Esta lista se puede desplazar de izquierda a derecha
+```
 ![Catgorias](img/image-2.png)
+```
 
 **Filtro multiple**
 - Cuenta con filtro multiple
+```
 ![Categorias](img/image-3.png)
+```
 
 **Boton de Creación de Tarea**
+```
 ![alt text](img/image-4.png)
+```
 
 **Formulario de creación de tarea**
+```
 ![Formulario tarea](img/image-5.png)
+```
 
 **Eliminación de tarea**
 - Desplazando a la izquierda se genera la eliminacion de la tarea
+```
 ![alt text](img/image-6.png)
+```
+```
 ![alt text](img/image-7.png)
+```
 
 **Misión cumplida**
 - Desplazando a la derecha se genera la culminación de la tarea
+```
 ![alt text](img/image-8.png)
+```
+```
 ![alt text](img/image-9.png)
+```
 
 **Listado de categorias**
+```
 ![Categorias](img/image-10.png)
+```
 
 **Creación de categoria**
 - De la misma forma que se creo la tarea 
+```
 ![alt text](img/image-11.png)
+```
 
 **Formulario de creacion de la categoria**
+```
 ![alt text](img/image-12.png)
+```
 
 **Eliminación de la categoria**
 - Desplazando a la derecha se visualiza un boton para la eliminación de la categoria
+```
 ![alt text](img/image-13.png)
+```
+```
 ![alt text](img/image-14.png)
+```
 
 **Edición de la categoria**
 - Desplazando a la izquierda se visualiza un boton para la edicion de la categoria
+```
 ![alt text](img/image-15.png)
+```
+```
 ![alt text](img/image-16.png)
+```
 
 
 ##  Instalación y Configuración
