@@ -166,7 +166,7 @@ Deslizando una categoría hacia la izquierda, se habilita el botón para editarl
 
 ![Editar categoría](img/image-15.png)  
 ![Formulario edición](img/image-16.png)
-
+![alt text](img/image-17.png)
 
 
 ##  Instalación y Configuración

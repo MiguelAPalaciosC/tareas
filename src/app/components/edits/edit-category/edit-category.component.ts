@@ -57,6 +57,17 @@ export class EditCategoryComponent implements OnInit {
       this.isEditing = true;
       this.categoryFormService.categoryToEdit = undefined;
     } else {
+      // Verificar si hay categoría por ID en la ruta
+      const categoryId = this.route.snapshot.paramMap.get('id');
+      if (categoryId) {
+        const category = this.categoryService.getById(categoryId);
+        if (category) {
+          this.categoryData = { ...category };
+          this.isEditing = true;
+          return;
+        }
+      }
+      
       this.categoryData = {
         id: crypto.randomUUID(),
         name: '',
@@ -68,7 +79,6 @@ export class EditCategoryComponent implements OnInit {
     }
 
     console.log("Category: ", edit);
-    
   }
 
   resetForm() {
@@ -105,14 +115,10 @@ export class EditCategoryComponent implements OnInit {
     if (this.isEditing) {
       this.categoryService.update(this.categoryData.id, this.categoryData);
       await this.showToast('Categoría actualizada', 'success');
-
-      this.resetForm();
       this.goToCategoriesList();
     } else {
       this.categoryService.create(this.categoryData);
       await this.showToast('Categoría creada', 'success');
-
-      this.resetForm();
       this.goToCategoriesList();
     }
   }

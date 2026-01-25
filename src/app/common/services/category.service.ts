@@ -52,7 +52,7 @@ export class CategoryService {
   }
 
   // Actualizar categoría
-  update(id: string, updatedCategory: Partial<Category>): Category | null {
+  update(id: string, updatedCategory: Partial<Category> | Category): Category | null {
     const categories = this.getAll().map(cat =>
       cat.id === id ? { ...cat, ...updatedCategory } : cat
     );

@@ -3,14 +3,14 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: '/quests',
+    redirectTo: 'quests',
     pathMatch: 'full'
   },
   {
     path: 'categories',
     loadComponent: () => import('./components/categories/categories.component')
       .then(m => m.CategoriesComponent),
-    pathMatch: 'full'
+
   },
   {
     path: 'quests',
@@ -19,19 +19,19 @@ export const routes: Routes = [
         path: '',
         loadComponent: () => import('./components/quest-cards/quest-cards.component')
           .then(m => m.QuestCardsComponent),
-        pathMatch: 'full'
+
       },
       {
         path: 'monthly',
         loadComponent: () => import('./components/quest-cards/quest-cards.component')
           .then(m => m.QuestCardsComponent),
-        pathMatch: 'full'
+
       },
       {
         path: 'add',
         loadComponent: () => import('./components/edits/new-quest/new-quest.component')
           .then(m => m.NewQuestComponent),
-        pathMatch: 'full'
+
       }
     ]
   },
@@ -42,7 +42,7 @@ export const routes: Routes = [
         path: 'add',
         loadComponent: () => import('./components/edits/edit-category/edit-category.component')
           .then(m => m.EditCategoryComponent),
-        pathMatch: 'full'
+
       }
     ]
   },
@@ -50,7 +50,7 @@ export const routes: Routes = [
     path: 'profile',
     loadComponent: () => import('./components/quest-cards/quest-cards.component')
       .then(m => m.QuestCardsComponent),
-    pathMatch: 'full'
+
   },
   {
     path: '**',
