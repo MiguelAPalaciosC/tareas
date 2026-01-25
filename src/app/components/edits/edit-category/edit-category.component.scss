@@ -271,6 +271,9 @@ ion-progress-bar.realm-progress-bar::part(progress) {
   display: flex;
   align-items: center;
   gap: 12px;
+  position: relative !important;
+  z-index: 100 !important;
+  pointer-events: auto !important;
 }
 
 .input-container.neon-focus:focus-within {
@@ -559,6 +562,46 @@ ion-progress-bar.realm-progress-bar::part(progress) {
   }
 }
 
+/* Content positioning fixes */
+.category-content {
+  position: relative;
+  z-index: 1;
+}
+
+.fixed-background {
+  z-index: 0;
+}
+
+/* Input fixes */
+ion-input {
+  --background: transparent !important;
+  --padding-start: 0 !important;
+  --padding-end: 0 !important;
+  --placeholder-color: rgba(255, 255, 255, 0.4) !important;
+  --color: #ffffff !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  width: 100% !important;
+  flex: 1 !important;
+  height: auto !important;
+  min-height: 24px !important;
+}
+
+.realm-input {
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-size: 0.875rem !important;
+  width: 100% !important;
+  outline: none !important;
+}
+
+.input-container {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
 /* Ionic integration fixes */
 ion-content {
   --background: #0d140b;
@@ -569,10 +612,6 @@ ion-header {
 }
 
 ion-toolbar {
-  --background: transparent;
-}
-
-ion-input {
   --background: transparent;
 }
 

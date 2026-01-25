@@ -7,36 +7,53 @@ import { EditCategoryComponent } from './components/edits/edit-category/edit-cat
 export const routes: Routes = [
   {
     path: '',
-    component: QuestCardsComponent,
+    redirectTo: 'quests',
     pathMatch: 'full'
   },
   {
     path: 'categories',
-    component: CategoriesComponent
+    loadComponent: () => import('./components/categories/categories.component')
+      .then(m => m.CategoriesComponent),
+    pathMatch: 'full'
   },
   {
     path: 'quests',
-    component: QuestCardsComponent
-  },
-  {
-    path: 'quests/monthly',
-    component: QuestCardsComponent
-  },
-  {
-    path: 'quests/add',
-    component: NewQuestComponent
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./components/quest-cards/quest-cards.component')
+          .then(m => m.QuestCardsComponent),
+        pathMatch: 'full'
+      },
+      {
+        path: 'monthly',
+        loadComponent: () => import('./components/quest-cards/quest-cards.component')
+          .then(m => m.QuestCardsComponent),
+        pathMatch: 'full'
+      },
+      {
+        path: 'add',
+        loadComponent: () => import('./components/edits/new-quest/new-quest.component')
+          .then(m => m.NewQuestComponent),
+        pathMatch: 'full'
+      }
+    ]
   },
   {
     path: 'category/add',
-    component: EditCategoryComponent
+    loadComponent: () => import('./components/edits/edit-category/edit-category.component')
+      .then(m => m.EditCategoryComponent),
+    pathMatch: 'full'
   },
   {
     path: 'profile',
-    component: QuestCardsComponent
+    loadComponent: () => import('./components/quest-cards/quest-cards.component')
+      .then(m => m.QuestCardsComponent),
+    pathMatch: 'full'
   },
   {
     path: '**',
-    redirectTo: '',
+    redirectTo: 'quests',
     pathMatch: 'full'
   }
 ];
