@@ -17,6 +17,12 @@ Convertir la gestión de tareas personales en una experiencia atractiva y motiva
 - Recompensas y badges desbloqueables
 - Interacciones táctiles fluidas y animaciones
 
+## SDK adjunto en la raiz del proyecto
+```
+/app-debug.apk
+```
+
+
 ## Arquitectura Técnica
 
 ### Frontend Stack
