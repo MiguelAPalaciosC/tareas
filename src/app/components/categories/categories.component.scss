@@ -7,3 +7,13 @@
 .item-card {
   --background: transparent;
 }
+
+// ========================================
+// SOLUCIÓN 1: Usando padding-bottom (Recomendado)
+// ========================================
+
+.quest-content {
+  --padding-top: 5rem;
+  --padding-bottom: 9rem;
+  position: relative;
+}

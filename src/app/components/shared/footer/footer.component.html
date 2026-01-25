@@ -2,31 +2,30 @@
   <ion-toolbar class="footer-toolbar">
     <div class="nav-container">
       
-      <!-- Categorías -->
-      <button 
-        class="nav-button" 
-        [class.active]="isTabActive('categories')"
-        (click)="setActiveTab('categories')">
-        <ion-icon name="grid" class="nav-icon"></ion-icon>
-        <span class="nav-label">Categorías</span>
-      </button>
-
-      <!-- Botón Agregar (centrado) -->
-      <div class="add-button-container">
-        <button class="add-button" (click)="addQuest()">
-          <ion-icon name="add" class="add-icon"></ion-icon>
+      <ng-container *ngFor="let item of navItems">
+        
+        <!-- Botón regular - QUITA routerLink y usa (click) -->
+        <button 
+          *ngIf="!item.isAddButton"
+          class="nav-button"
+          [class.active]="isActive(item.id)"
+          (click)="navigateTo(item.route, item.id)">
+          <ion-icon 
+            [name]="item.icon" 
+            class="nav-icon">
+          </ion-icon>
+          <span class="nav-label">{{ item.label }}</span>
         </button>
-      </div>
 
-      
-      <!-- Diarios -->
-      <button 
-        class="nav-button" 
-        [class.active]="isTabActive('daily')"
-        (click)="setActiveTab('daily')">
-        <ion-icon name="sunny" class="nav-icon"></ion-icon>
-        <span class="nav-label">Tareas</span>
-      </button>
+        <!-- Botón de agregar -->
+        <div *ngIf="item.isAddButton" class="add-button-container">
+          <button class="add-button" (click)="addQuest()">
+            <ion-icon [name]="item.icon" class="add-icon"></ion-icon>
+          </button>
+        </div>
+
+      </ng-container>
+
     </div>
   </ion-toolbar>
 </ion-footer>

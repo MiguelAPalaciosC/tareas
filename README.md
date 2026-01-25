@@ -73,6 +73,7 @@ src/app/
 
 ### Prerrequisitos
 - Node.js 18+ 
+- Java 21 
 - npm 9+ o yarn 1.22+
 - Android Studio / Xcode (para desarrollo nativo)
 
@@ -100,29 +101,29 @@ cp src/environments/environment.example.ts src/environments/environment.ts
 ### Ejecutar en Desarrollo
 ```bash
 # Servidor de desarrollo Ionic
-npm run ionic:serve
+ionic serve
 
-# O con livereload
-npm run ionic:serve -- --livereload
-
-# Ejecutar en emulador
-npm run ionic:run android
-npm run ionic:run ios
 ```
 
 ### Build para Producción
 ```bash
 # Build web
-npm run build
+npm run build --configuration production
 
 # Build para Android
-npm run build:android
 
-# Build para iOS
-npm run build:ios
+# Sincronizar los archivos del proyecto
+npx cap sync
 
-# Generar PWA
-npm run build:pwa
+# Agregar la libreria de capacitor para android
+npx cap add android
+
+# Syncronizar los archivos generados para android 
+npx cap sync android
+
+# Ejecutar emulador en dispositivo virtual para android
+npx cap run android 
+
 ```
 
 ## Arquitectura de Componentes
@@ -170,19 +171,6 @@ npm run build:pwa
 - **Patrón Observable**: Subject para notificaciones de cambios
 - **Persistencia**: LocalStorage automático
 
-## Testing y Calidad
-
-### Estrategia de Testing
-```bash
-# Ejecutar tests unitarios
-npm run test
-
-# Tests con cobertura
-npm run test:coverage
-
-# Tests e2e con Cypress
-npm run e2e
-```
 
 ###  Móvil Nativo
 

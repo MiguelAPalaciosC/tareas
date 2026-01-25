@@ -1,14 +1,23 @@
-import { Component, OnInit, OnDestroy, Input } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { 
-  IonIcon, 
-  IonFooter, 
+import { RouterModule } from '@angular/router';
+import { NavController } from '@ionic/angular/standalone';
+import {
+  IonIcon,
+  IonFooter,
   IonToolbar,
-  IonButton
 } from '@ionic/angular/standalone';
 import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
+
+interface NavItem {
+  id: string;
+  label: string;
+  icon: string;
+  route: string | null;
+  isAddButton?: boolean;
+}
 
 @Component({
   selector: 'app-footer',
@@ -16,102 +25,96 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./footer.component.scss'],
   standalone: true,
   imports: [
-    IonIcon, 
-    IonFooter, 
+    IonIcon,
+    IonFooter,
     IonToolbar,
-    CommonModule
+    RouterModule,
+    CommonModule,
   ]
 })
 export class FooterComponent implements OnInit, OnDestroy {
-  
+
   activeTab: string = 'daily';
-  
-  // Rutas de navegación
-  navItems = [
-    { id: 'categories', label: 'Categorías', icon: 'grid', route: '/categories' },
+
+  navItems: NavItem[] = [
+    { id: 'categories', label: 'Categorías', icon: 'grid-outline', route: '/categories' },
     { id: 'daily', label: 'Diarios', icon: 'sunny', route: '/quests' },
-    { id: 'add', label: 'Agregar', icon: 'add', route: null, isAddButton: true },
-    { id: 'monthly', label: 'Mensuales', icon: 'calendar', route: '/quests/monthly' },
-    { id: 'profile', label: 'Perfil', icon: 'person', route: '/profile' }
+    { id: 'add', label: '', icon: 'add', route: null, isAddButton: true },
   ];
 
-  private routerSubscription: Subscription | undefined;
+  private routerSubscription?: Subscription;
 
-  constructor(private router: Router) {
-    this.checkCurrentRoute();
-  }
+  constructor(
+    private router: Router,
+    private navCtrl: NavController // 👈 Inyecta NavController
+  ) {}
 
-  ngOnInit() {
-    // Verificar la ruta actual al inicializar
-    this.checkCurrentRoute();
-    
-    // Escuchar cambios en la navegación
+  ngOnInit(): void {
+    this.updateActiveTab();
+
     this.routerSubscription = this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd)
     ).subscribe(() => {
-      this.checkCurrentRoute();
+      this.updateActiveTab();
     });
   }
 
-  ngOnDestroy() {
-    // Limpiar la suscripción al destruir el componente
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
+  ngOnDestroy(): void {
+    this.routerSubscription?.unsubscribe();
   }
 
-  private checkCurrentRoute(): void {
-    const currentUrl = this.router.url;
+  private updateActiveTab(): void {
+    let url = this.router.url;
     
-    // Determinar qué tab está activa basada en la URL actual
-    if (currentUrl.includes('/categories')) {
+    // Limpia el hash (#) de la URL si existe
+    url = url.split('#')[0].split('?')[0];
+    
+    console.log('Current URL:', url); // 👈 Para debugging
+    
+    if (url.includes('/categories')) {
       this.activeTab = 'categories';
-    } else if (currentUrl.includes('/quests/monthly')) {
+    } else if (url.includes('/quests/monthly')) {
       this.activeTab = 'monthly';
-    } else if (currentUrl.includes('/quests')) {
+    } else if (url.includes('/quests')) {
       this.activeTab = 'daily';
-    } else if (currentUrl.includes('/profile')) {
+    } else if (url.includes('/profile')) {
       this.activeTab = 'profile';
-    } else {
-      // Por defecto, si no coincide con ninguna ruta conocida
+    } else if (url === '/' || url === '') {
       this.activeTab = 'daily';
     }
   }
 
   setActiveTab(tabId: string): void {
-    this.activeTab = tabId;
-    
-    // Encontrar el item de navegación correspondiente
-    const navItem = this.navItems.find(item => item.id === tabId);
-    
-    if (navItem && navItem.route) {
-      // Navegar a la ruta correspondiente
-      this.router.navigate([navItem.route]);
+    if (tabId !== 'add') {
+      this.activeTab = tabId;
+    }
+  }
+
+  // 👇 Método mejorado usando NavController
+  navigateTo(route: string | null, tabId: string): void {
+    if (route) {
+      console.log('Navigating to:', route); // 👈 Para debugging
+      this.setActiveTab(tabId);
+      
+      // Usa navigateForward para mejor animación en móviles
+      this.navCtrl.navigateForward(route).then(() => {
+        console.log('Navigation completed');
+      }).catch(err => {
+        console.error('Navigation error:', err);
+      });
     }
   }
 
   addQuest(): void {
-    console.log('Add new quest clicked');
+    const route = this.activeTab === 'categories' 
+      ? '/category/add' 
+      : '/quests/add';
     
-    // Navegar a la página de agregar quest o abrir modal
-    if (this.activeTab != 'categories') {
-      this.router.navigate(['/quests/add']);
-    } else {
-      this.router.navigate(['/category/add']);
-    }
-    
-    // También se podría emitir un evento si el componente padre necesita manejarlo
-    // this.addQuestEvent.emit();
+    console.log('Adding quest, navigating to:', route); // 👈 Para debugging
+    this.navCtrl.navigateForward(route);
   }
 
-  // Método para verificar si una tab está activa
-  isTabActive(tabId: string): boolean {
+  isActive(tabId: string): boolean {
     return this.activeTab === tabId;
-  }
-
-  // Método para obtener la clase CSS para un botón
-  getButtonClass(tabId: string): string {
-    const baseClass = 'nav-button';
-    return this.isTabActive(tabId) ? `${baseClass} active` : baseClass;
   }
 }

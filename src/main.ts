@@ -45,6 +45,8 @@ import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { getStorage, provideStorage } from '@angular/fire/storage';
 import { getRemoteConfig, provideRemoteConfig } from '@angular/fire/remote-config';
 import { environment } from './environments/environment.prod';
+import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+import { appConfig } from './app/app.config';
 
 addIcons({ 
   rocketOutline,
@@ -81,6 +83,8 @@ addIcons({
 
 defineCustomElements(window);
 
+bootstrapApplication(AppComponent, appConfig);
+
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
@@ -92,5 +96,6 @@ bootstrapApplication(AppComponent, {
     provideFirestore(() => getFirestore()), 
     provideStorage(() => getStorage()), 
     provideRemoteConfig(() => getRemoteConfig()),
+    { provide: LocationStrategy, useClass: HashLocationStrategy }
   ],
 });
