@@ -69,91 +69,104 @@ src/app/
 - **Error Handling**: Manejo robusto de errores
 - **Accessibility**: Estructura semántica HTML5
 
-##  Funcionalidad
+## Funcionalidad de la Aplicación
 
-**Pagina inicial (Lista de Tareas)**
-```
+### Página inicial – Lista de tareas
+Vista principal donde se muestran todas las tareas creadas.
+
 ![Lista de Tareas](img/image.png)
-```
 
-**Tarea individual**
-```
+---
+
+### Tarea individual
+Cada tarea se presenta como un elemento independiente, mostrando su información básica.
+
 ![Tarea individual](img/image-1.png)
-```
 
-**Lista filtro de Categorias**
-- Esta lista se puede desplazar de izquierda a derecha
-```
-![Catgorias](img/image-2.png)
-```
+---
 
-**Filtro multiple**
-- Cuenta con filtro multiple
-```
-![Categorias](img/image-3.png)
-```
+### Lista de categorías (filtro horizontal)
+Listado de categorías disponible para filtrar tareas.  
+La lista se puede desplazar horizontalmente de izquierda a derecha.
 
-**Boton de Creación de Tarea**
-```
-![alt text](img/image-4.png)
-```
+![Categorías](img/image-2.png)
 
-**Formulario de creación de tarea**
-```
+---
+
+### Filtro múltiple por categorías
+Permite seleccionar una o varias categorías para filtrar las tareas de forma combinada.
+
+![Filtro múltiple](img/image-3.png)
+
+---
+
+### Botón de creación de tarea
+Botón flotante que permite acceder al formulario de creación de una nueva tarea.
+
+![Botón crear tarea](img/image-4.png)
+
+---
+
+### Formulario de creación de tarea
+Formulario donde se ingresan los datos necesarios para crear una tarea, incluyendo su categoría.
+
 ![Formulario tarea](img/image-5.png)
-```
 
-**Eliminación de tarea**
-- Desplazando a la izquierda se genera la eliminacion de la tarea
-```
-![alt text](img/image-6.png)
-```
-```
-![alt text](img/image-7.png)
-```
+---
 
-**Misión cumplida**
-- Desplazando a la derecha se genera la culminación de la tarea
-```
-![alt text](img/image-8.png)
-```
-```
-![alt text](img/image-9.png)
-```
+### Eliminación de tarea
+Deslizando una tarea hacia la izquierda, se habilita la opción para eliminarla.
 
-**Listado de categorias**
-```
-![Categorias](img/image-10.png)
-```
+![Eliminar tarea](img/image-6.png)  
+![Eliminar tarea confirmación](img/image-7.png)
 
-**Creación de categoria**
-- De la misma forma que se creo la tarea 
-```
-![alt text](img/image-11.png)
-```
+---
 
-**Formulario de creacion de la categoria**
-```
-![alt text](img/image-12.png)
-```
+### Misión cumplida (tarea completada)
+Deslizando una tarea hacia la derecha, se marca como completada.
 
-**Eliminación de la categoria**
-- Desplazando a la derecha se visualiza un boton para la eliminación de la categoria
-```
-![alt text](img/image-13.png)
-```
-```
-![alt text](img/image-14.png)
-```
+![Tarea completada](img/image-8.png)  
+![Confirmación tarea completada](img/image-9.png)
 
-**Edición de la categoria**
-- Desplazando a la izquierda se visualiza un boton para la edicion de la categoria
-```
-![alt text](img/image-15.png)
-```
-```
-![alt text](img/image-16.png)
-```
+---
+
+## Gestión de Categorías
+
+### Listado de categorías
+Vista donde se muestran todas las categorías disponibles en la aplicación.
+
+![Listado de categorías](img/image-10.png)
+
+---
+
+### Creación de categoría
+La creación de categorías se realiza de forma similar a la creación de tareas.
+
+![Crear categoría](img/image-11.png)
+
+---
+
+### Formulario de creación de categoría
+Formulario para definir los datos de una nueva categoría.
+
+![Formulario categoría](img/image-12.png)
+
+---
+
+### Eliminación de categoría
+Deslizando una categoría hacia la derecha, se muestra el botón para eliminarla.
+
+![Eliminar categoría](img/image-13.png)  
+![Confirmación eliminación](img/image-14.png)
+
+---
+
+### Edición de categoría
+Deslizando una categoría hacia la izquierda, se habilita el botón para editarla.
+
+![Editar categoría](img/image-15.png)  
+![Formulario edición](img/image-16.png)
+
 
 
 ##  Instalación y Configuración
