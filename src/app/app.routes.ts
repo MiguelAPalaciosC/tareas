@@ -1,13 +1,9 @@
 import { Routes } from '@angular/router';
-import { CategoriesComponent } from './components/categories/categories.component';
-import { QuestCardsComponent } from './components/quest-cards/quest-cards.component';
-import { NewQuestComponent } from './components/edits/new-quest/new-quest.component';
-import { EditCategoryComponent } from './components/edits/edit-category/edit-category.component';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'quests',
+    redirectTo: '/quests',
     pathMatch: 'full'
   },
   {
@@ -40,10 +36,15 @@ export const routes: Routes = [
     ]
   },
   {
-    path: 'category/add',
-    loadComponent: () => import('./components/edits/edit-category/edit-category.component')
-      .then(m => m.EditCategoryComponent),
-    pathMatch: 'full'
+    path: 'category',
+    children: [
+      {
+        path: 'add',
+        loadComponent: () => import('./components/edits/edit-category/edit-category.component')
+          .then(m => m.EditCategoryComponent),
+        pathMatch: 'full'
+      }
+    ]
   },
   {
     path: 'profile',
@@ -53,7 +54,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'quests',
+    redirectTo: '/quests',
     pathMatch: 'full'
   }
 ];

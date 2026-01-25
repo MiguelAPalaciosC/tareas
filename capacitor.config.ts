@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter', 
-  appName: 'quest-app',
+  appId: 'io.ionic.starter',
+  appName: 'Quest App',
   webDir: 'www',
   server: {
     androidScheme: 'https',
@@ -15,10 +15,8 @@ const config: CapacitorConfig = {
     captureInput: true,
     webContentsDebuggingEnabled: true
   },
-  plugins: {
-    SplashScreen: {
-      launchShowDuration: 0
-    }
+  ios: {
+    contentInset: 'automatic'
   }
 };
 

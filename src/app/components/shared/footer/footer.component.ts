@@ -1,7 +1,5 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
 import { NavController } from '@ionic/angular/standalone';
 import {
   IonIcon,
@@ -10,12 +8,13 @@ import {
 } from '@ionic/angular/standalone';
 import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 
 interface NavItem {
   id: string;
   label: string;
   icon: string;
-  route: string | null;
+  route: string;
   isAddButton?: boolean;
 }
 
@@ -28,8 +27,7 @@ interface NavItem {
     IonIcon,
     IonFooter,
     IonToolbar,
-    RouterModule,
-    CommonModule,
+    CommonModule
   ]
 })
 export class FooterComponent implements OnInit, OnDestroy {
@@ -38,15 +36,15 @@ export class FooterComponent implements OnInit, OnDestroy {
 
   navItems: NavItem[] = [
     { id: 'categories', label: 'Categorías', icon: 'grid-outline', route: '/categories' },
+    { id: 'add', label: '', icon: 'add', route: '', isAddButton: true },
     { id: 'daily', label: 'Diarios', icon: 'sunny', route: '/quests' },
-    { id: 'add', label: '', icon: 'add', route: null, isAddButton: true },
   ];
 
   private routerSubscription?: Subscription;
 
   constructor(
     private router: Router,
-    private navCtrl: NavController // 👈 Inyecta NavController
+    private navCtrl: NavController
   ) {}
 
   ngOnInit(): void {
@@ -66,10 +64,11 @@ export class FooterComponent implements OnInit, OnDestroy {
   private updateActiveTab(): void {
     let url = this.router.url;
     
-    // Limpia el hash (#) de la URL si existe
-    url = url.split('#')[0].split('?')[0];
+    // Limpiar hash y query params
+    url = url.split('#').pop() || url;
+    url = url.split('?')[0];
     
-    console.log('Current URL:', url); // 👈 Para debugging
+    console.log('Current URL:', url);
     
     if (url.includes('/categories')) {
       this.activeTab = 'categories';
@@ -82,27 +81,26 @@ export class FooterComponent implements OnInit, OnDestroy {
     } else if (url === '/' || url === '') {
       this.activeTab = 'daily';
     }
+    
+    console.log('Active tab:', this.activeTab);
   }
 
-  setActiveTab(tabId: string): void {
+  navigateTo(route: string, tabId: string): void {
+    console.log('Navigating to:', route, 'Tab:', tabId);
+    
     if (tabId !== 'add') {
       this.activeTab = tabId;
     }
-  }
-
-  // 👇 Método mejorado usando NavController
-  navigateTo(route: string | null, tabId: string): void {
-    if (route) {
-      console.log('Navigating to:', route); // 👈 Para debugging
-      this.setActiveTab(tabId);
-      
-      // Usa navigateForward para mejor animación en móviles
-      this.navCtrl.navigateForward(route).then(() => {
-        console.log('Navigation completed');
-      }).catch(err => {
-        console.error('Navigation error:', err);
-      });
-    }
+    
+    // Usar NavController para navegación en móvil
+    this.navCtrl.navigateForward(route, {
+      animated: true,
+      animationDirection: 'forward'
+    }).then(() => {
+      console.log('Navigation completed');
+    }).catch(err => {
+      console.error('Navigation error:', err);
+    });
   }
 
   addQuest(): void {
@@ -110,8 +108,12 @@ export class FooterComponent implements OnInit, OnDestroy {
       ? '/category/add' 
       : '/quests/add';
     
-    console.log('Adding quest, navigating to:', route); // 👈 Para debugging
-    this.navCtrl.navigateForward(route);
+    console.log('Adding quest, navigating to:', route);
+    
+    this.navCtrl.navigateForward(route, {
+      animated: true,
+      animationDirection: 'forward'
+    });
   }
 
   isActive(tabId: string): boolean {

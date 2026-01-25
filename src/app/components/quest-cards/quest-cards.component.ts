@@ -16,8 +16,9 @@ import { Category } from 'src/app/common/models/category.model';
   imports: [CommonModule, IonicModule, CardCategoryHorizontallyComponent],
   templateUrl: './quest-cards.component.html',
   styleUrls: ['./quest-cards.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
 export class QuestCardsComponent implements OnInit {
   private stateSubject = new BehaviorSubject<ComponentState>({
     activeTab: 'daily',
