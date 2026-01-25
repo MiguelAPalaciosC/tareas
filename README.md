@@ -170,7 +170,12 @@ Deslizando una categoría hacia la izquierda, se habilita el botón para editarl
 
 ## Funcionalidad
 - Video de la funcionalidad del aplicativo
-![Descripción del video](img/video.mp4)
+<figure>
+  <video width="100%" controls>
+    <source src="img/video.mp4" type="video/mp4">
+  </video>
+  <figcaption>Demo de la aplicación de tareas</figcaption>
+</figure>
 ![Editar categoría](img/Screenshot_2026-01-24-23-30-09-81_2296933d8dceabb95a29c106f8c4543f.jpg)
 ![Editar categoría](img/Screenshot_2026-01-24-23-30-13-57_2296933d8dceabb95a29c106f8c4543f.jpg)
 ![Editar categoría](img/Screenshot_2026-01-24-23-30-19-93_2296933d8dceabb95a29c106f8c4543f.jpg)
