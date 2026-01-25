@@ -47,6 +47,12 @@ export class QuestCardsComponent implements OnInit {
     this.questSharedService.refresh$.subscribe(() => {
       this.applyCategoryFilter();
     });
+
+    // Suscribirse a cambios en el servicio de quests
+    this.questService.getQuests().subscribe(() => {
+      console.log('Quests updated in service, refreshing...');
+      this.applyCategoryFilter();
+    });
   }
 
 
@@ -195,9 +201,10 @@ export class QuestCardsComponent implements OnInit {
         cardEl.style.transform = 'translateX(100%)';
         cardEl.style.transition = 'transform 0.3s ease-out';
 
-        // Recargar quests después de un corto delay
+        // Forzar detección de cambios después de la animación
         setTimeout(() => {
-          this.loadQuests();
+          this.applyCategoryFilter();
+          this.cdr.detectChanges();
         }, 300);
       }
     } else if (ev.deltaX < -threshold) {
@@ -208,9 +215,10 @@ export class QuestCardsComponent implements OnInit {
         cardEl.style.transform = 'translateX(-100%)';
         cardEl.style.transition = 'transform 0.3s ease-out';
 
-        // Recargar quests después de un corto delay
+        // Forzar detección de cambios después de la animación
         setTimeout(() => {
-          this.loadQuests();
+          this.applyCategoryFilter();
+          this.cdr.detectChanges();
         }, 300);
       }
     } else {
@@ -234,9 +242,12 @@ export class QuestCardsComponent implements OnInit {
   private applyCategoryFilter(): void {
     const allQuests = this.questService.getAllQuests();
 
+    // Filtrar quests que no estén completadas (para mostrar solo las activas)
+    const activeQuests = allQuests.filter(q => q.status !== 'completed');
+
     const filteredQuests = this.selectedCategoryKeys.length === 0
-      ? allQuests // mostrar todas si no hay ninguna seleccionada
-      : allQuests.filter(q => this.selectedCategoryKeys.includes(q.category)); // comparar con q.category
+      ? activeQuests // mostrar todas si no hay ninguna seleccionada
+      : activeQuests.filter(q => this.selectedCategoryKeys.includes(q.category)); // comparar con q.category
 
     const processedQuests = filteredQuests.map(quest => ({
       ...quest,
@@ -249,7 +260,7 @@ export class QuestCardsComponent implements OnInit {
       xpReward: quest.xpReward || 250
     }));
 
-    console.log('Quests filtradas:', processedQuests);
+    console.log('Quests filtradas (activas):', processedQuests);
 
     this.stateSubject.next({
       ...this.stateSubject.value,
@@ -257,9 +268,10 @@ export class QuestCardsComponent implements OnInit {
       isLoading: false
     });
 
+    // Forzar detección de cambios y reconstruir gestures
     setTimeout(() => {
       this.setupGestures();
-      this.cdr.detectChanges();
+      this.cdr.markForCheck();
     }, 100);
   }
 

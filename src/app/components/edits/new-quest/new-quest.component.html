@@ -17,9 +17,6 @@
     </ion-toolbar>
   </ion-header>
 
-  <!-- Quest Preview Card Container -->
-  
-
   <!-- Form Section Container -->
   <div class="card-wrapper">
     <ion-card class="realm-card neon-border realm-blue">
@@ -30,23 +27,21 @@
             <ion-icon name="edit_note" class="mr-2 text-sm"></ion-icon>
             Nombre de la Misión
           </ion-label>
-          <div class="input-container neon-focus">
-            <ion-icon name="terminal" class="input-icon"></ion-icon>
-            <ion-input type="text" placeholder="Ej: Vencer al Dragón del Email" class="realm-input"
-              [(ngModel)]="questData.title">
-            </ion-input>
+          <div class="input-box">
+            <input type="text" placeholder="Ej: Vencer al Dragón del Email" [(ngModel)]="questData.title"
+              class="native-input" />
           </div>
         </div>
+
+        <!-- Quest Description -->
         <div class="form-field mb-6">
           <ion-label class="field-label text-[10px] font-black text-quest-blue uppercase tracking-widest mb-3 block">
             <ion-icon name="edit_note" class="mr-2 text-sm"></ion-icon>
             Descripción de la Misión
           </ion-label>
-          <div class="input-container neon-focus">
-            <ion-icon name="terminal" class="input-icon"></ion-icon>
-            <ion-textarea [rows]="3" placeholder="Ej: En esta mision se va a realizar una caceria" class="realm-input"
-              [(ngModel)]="questData.description">
-            </ion-textarea>
+          <div class="input-box">
+            <textarea rows="3" placeholder="Ej: En esta misión se va a realizar una cacería"
+              [(ngModel)]="questData.description" class="native-input native-textarea"></textarea>
           </div>
         </div>
 
@@ -56,16 +51,13 @@
             <ion-icon name="grid_view" class="mr-2 text-sm"></ion-icon>
             Categoría
           </ion-label>
-          <app-card-category-horizontally 
-            [multiple]="false" 
-            [selectedCategoryName]="getCategoryDisplayName()"
+          <app-card-category-horizontally [multiple]="false" [selectedCategoryName]="getCategoryDisplayName()"
             (categorySelected)="onCategorySelected($event)">
           </app-card-category-horizontally>
         </div>
 
-        <!-- Grid for Difficulty and Category -->
+        <!-- Grid for Difficulty -->
         <div class="grid grid-cols-2 gap-4 mb-6">
-          <!-- Difficulty -->
           <div class="form-field">
             <ion-label
               class="field-label text-[10px] font-black text-quest-orange uppercase tracking-widest mb-3 block">
@@ -84,32 +76,15 @@
               </ion-icon>
             </div>
           </div>
-
-          <!-- Category -->
-          <div class="form-field">
-            <ion-label
-              class="field-label text-[10px] font-black text-quest-purple uppercase tracking-widest mb-3 block">
-              <ion-icon name="grid_view" class="mr-2 text-sm"></ion-icon>
-              Fecha de la misión
-            </ion-label>
-            <div class="input-container neon-focus">
-              <ion-icon name="calendar" class="input-icon"></ion-icon>
-              <ion-input type="date" placeholder="Ej: 23-01-2025" class="realm-input"
-                [(ngModel)]="questData.createdAt">
-              </ion-input>
-            </div>
-          </div>
         </div>
 
         <!-- Action Buttons -->
         <div class="flex gap-3">
-          <!-- Cancel Button -->
           <button class="cancel-btn" (click)="cancelQuest()">
             <ion-icon name="close-circle" class="cancel-icon"></ion-icon>
             CANCELAR
           </button>
-          
-          <!-- Forge/Update Button -->
+
           <button class="forge-btn realm-green flex-1" (click)="createQuest()" [disabled]="!isFormValid()">
             <ion-icon name="construct-outline" class="forge-icon"></ion-icon>
             {{ isEditing ? 'ACTUALIZAR' : 'FORJAR' }}
@@ -118,5 +93,4 @@
       </ion-card-content>
     </ion-card>
   </div>
-
 </ion-content>

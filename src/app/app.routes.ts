@@ -14,37 +14,28 @@ export const routes: Routes = [
   },
   {
     path: 'quests',
-    children: [
-      {
-        path: '',
-        loadComponent: () => import('./components/quest-cards/quest-cards.component')
-          .then(m => m.QuestCardsComponent),
-
-      },
-      {
-        path: 'monthly',
-        loadComponent: () => import('./components/quest-cards/quest-cards.component')
-          .then(m => m.QuestCardsComponent),
-
-      },
-      {
-        path: 'add',
-        loadComponent: () => import('./components/edits/new-quest/new-quest.component')
-          .then(m => m.NewQuestComponent),
-
-      }
-    ]
+    loadComponent: () => import('./components/quest-cards/quest-cards.component')
+      .then(m => m.QuestCardsComponent),
   },
   {
-    path: 'category',
-    children: [
-      {
-        path: 'add',
-        loadComponent: () => import('./components/edits/edit-category/edit-category.component')
-          .then(m => m.EditCategoryComponent),
-
-      }
-    ]
+    path: 'quests/monthly',
+    loadComponent: () => import('./components/quest-cards/quest-cards.component')
+      .then(m => m.QuestCardsComponent),
+  },
+  {
+    path: 'quests/add',
+    loadComponent: () => import('./components/edits/new-quest/new-quest.component')
+      .then(m => m.NewQuestComponent),
+  },
+  {
+    path: 'category/add',
+    loadComponent: () => import('./components/edits/edit-category/edit-category.component')
+      .then(m => m.EditCategoryComponent),
+  },
+  {
+    path: 'category/add/:id',
+    loadComponent: () => import('./components/edits/edit-category/edit-category.component')
+      .then(m => m.EditCategoryComponent),
   },
   {
     path: 'profile',

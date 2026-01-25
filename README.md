@@ -168,6 +168,12 @@ Deslizando una categoría hacia la izquierda, se habilita el botón para editarl
 ![Formulario edición](img/image-16.png)
 ![alt text](img/image-17.png)
 
+## Funcionalidad
+- Video de la funcionalidad del aplicativo
+![Descripción del video](img/video.mp4)
+![Editar categoría](img/Screenshot_2026-01-24-23-30-09-81_2296933d8dceabb95a29c106f8c4543f.jpg)
+![Editar categoría](img/Screenshot_2026-01-24-23-30-13-57_2296933d8dceabb95a29c106f8c4543f.jpg)
+![Editar categoría](img/Screenshot_2026-01-24-23-30-19-93_2296933d8dceabb95a29c106f8c4543f.jpg)
 
 ##  Instalación y Configuración
 

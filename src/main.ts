@@ -1,21 +1,50 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { RouteReuseStrategy, provideRouter } from '@angular/router';
+import { RouteReuseStrategy, provideRouter, withHashLocation  } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
-import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
+import { addIcons } from 'ionicons';
+import { 
+  grid, sunny, add, calendar, person, arrowBack, closeCircle, constructOutline,
+  pencil, folder, image, analytics, terminal, brush, star, rocket, heart,
+  school, happy, flame, gridOutline, trashOutline, createOutline
+} from 'ionicons/icons';
+
+// Registrar iconos globalmente
+addIcons({
+  'grid': grid,
+  'sunny': sunny,
+  'add': add,
+  'calendar': calendar,
+  'person': person,
+  'arrow_back': arrowBack,
+  'arrow_back-outline': arrowBack,
+  'close-circle': closeCircle,
+  'construct-outline': constructOutline,
+  'edit_note': pencil,
+  'folder': folder,
+  'image': image,
+  'analytics': analytics,
+  'terminal': terminal,
+  'brush': brush,
+  'star': star,
+  'rocket': rocket,
+  'heart': heart,
+  'school': school,
+  'flame': flame,
+  'happy': happy,
+  'grid-outline': gridOutline,
+  'trash-outline': trashOutline,
+  'create-outline': createOutline,
+});
 
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-    provideIonicAngular({
-      mode: 'md', // Modo Material Design para Android
-      animated: true,
-      rippleEffect: true
-    }),
-    provideRouter(routes),
+
+    provideRouter(routes, withHashLocation()),
+    provideIonicAngular(),
     // CRÍTICO: Esta línea hace que las rutas funcionen en móvil
-    { provide: LocationStrategy, useClass: HashLocationStrategy }
   ],
 }).catch(err => console.error('Bootstrap error:', err));

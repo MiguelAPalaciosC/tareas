@@ -62,9 +62,8 @@ export class CategoriesComponent implements OnInit {
 
   editCategory(categoria: Category) {
     this.categoryFormService.categoryToEdit = { ...categoria };
-    // Abrir formulario para editar
-
-    this.router.navigate(['/category/add']);
+    // Navegar con ID para edición
+    this.router.navigate(['/category/add', categoria.id]);
   }
 
   deleteCategory(categoryId: string) {

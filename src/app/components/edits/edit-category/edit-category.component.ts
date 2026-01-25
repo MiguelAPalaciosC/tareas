@@ -51,23 +51,27 @@ export class EditCategoryComponent implements OnInit {
   }
 
   private loadCategory() {
+    // Primero verificar si hay ID en la ruta (prioridad alta)
+    const categoryId = this.route.snapshot.paramMap.get('id');
+    if (categoryId) {
+      const category = this.categoryService.getById(categoryId);
+      if (category) {
+        this.categoryData = { ...category };
+        this.isEditing = true;
+        console.log("Category loaded by ID: ", category);
+        return;
+      }
+    }
+    
+    // Si no hay ID, verificar el servicio
     const edit = this.categoryFormService.categoryToEdit;
     if (edit) {
       this.categoryData = { ...edit };
       this.isEditing = true;
       this.categoryFormService.categoryToEdit = undefined;
+      console.log("Category loaded from service: ", edit);
     } else {
-      // Verificar si hay categoría por ID en la ruta
-      const categoryId = this.route.snapshot.paramMap.get('id');
-      if (categoryId) {
-        const category = this.categoryService.getById(categoryId);
-        if (category) {
-          this.categoryData = { ...category };
-          this.isEditing = true;
-          return;
-        }
-      }
-      
+      // Nueva categoría
       this.categoryData = {
         id: crypto.randomUUID(),
         name: '',
@@ -76,9 +80,8 @@ export class EditCategoryComponent implements OnInit {
         colorClass: 'realm-blue'
       };
       this.isEditing = false;
+      console.log("New category created");
     }
-
-    console.log("Category: ", edit);
   }
 
   resetForm() {
