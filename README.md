@@ -176,7 +176,7 @@ Deslizando una categoría hacia la izquierda, se habilita el botón para editarl
 
 ## Funcionalidad
 - Video de la funcionalidad del aplicativo 
-[Ver video en Google Drive]([https://drive.google.com/file/d/VIDEO_ID/view](https://drive.google.com/file/d/13zUVjp9u81ByrLXy2Xr9FcZ_UNHi2Y4z/view?usp=drive_link))
+  [Ver video en Google Drive](https://drive.google.com/file/d/13zUVjp9u81ByrLXy2Xr9FcZ_UNHi2Y4z/view?usp=sharing)
 
 
 - Cerrar, abrir y ya estan los cambios en visualizados
