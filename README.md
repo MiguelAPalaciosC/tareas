@@ -175,13 +175,11 @@ Deslizando una categoría hacia la izquierda, se habilita el botón para editarl
 ![alt text](img/image-17.png)
 
 ## Funcionalidad
-- Video de la funcionalidad del aplicativo
-<figure>
-  <video width="100%" controls>
-    <source src="img/video.mp4" type="video/mp4">
-  </video>
-  <figcaption>Demo de la aplicación de tareas</figcaption>
-</figure>
+- Video de la funcionalidad del aplicativo 
+[Ver video en Google Drive]([https://drive.google.com/file/d/VIDEO_ID/view](https://drive.google.com/file/d/13zUVjp9u81ByrLXy2Xr9FcZ_UNHi2Y4z/view?usp=drive_link))
+
+
+- Cerrar, abrir y ya estan los cambios en visualizados
 ![Editar categoría](img/Screenshot_2026-01-24-23-30-09-81_2296933d8dceabb95a29c106f8c4543f.jpg)
 ![Editar categoría](img/Screenshot_2026-01-24-23-30-13-57_2296933d8dceabb95a29c106f8c4543f.jpg)
 ![Editar categoría](img/Screenshot_2026-01-24-23-30-19-93_2296933d8dceabb95a29c106f8c4543f.jpg)
